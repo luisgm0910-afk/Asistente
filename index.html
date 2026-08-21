@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Control de Gastos Pro - Luis AI</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js"></script>
+  
+</head>
+<body>
+
+  <div class="card">
+    
+    <!-- Paso 1: Vista Bienvenida con Avatar -->
+    <div id="welcome-view" class="welcome-section">
+      <svg class="assistant-avatar" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="90" fill="#1e293b" stroke="#38bdf8" stroke-width="4"/>
+        <circle cx="100" cy="100" r="75" fill="#0f172a"/>
+        <!-- Cuerpo -->
+        <path d="M45 165C45 135 70 120 100 120C130 120 155 135 155 165V175H45V165Z" fill="#1e3a8a"/>
+        <!-- Traje / Corbata -->
+        <path d="M85 120L100 145L115 120" fill="#f8fafc"/>
+        <path d="M97 125L100 150L103 125" fill="#ef4444"/>
+        <!-- Cabeza y Cabello -->
+        <circle cx="100" cy="80" r="32" fill="#fcd34d"/>
+        <path d="M68 80C68 55 80 45 100 45C120 45 132 55 132 80C132 60 120 50 100 50C80 50 68 60 68 80Z" fill="#334155"/>
+        <!-- Ojos -->
+        <circle cx="88" cy="78" r="4" fill="#0f172a"/>
+        <circle cx="112" cy="78" r="4" fill="#0f172a"/>
+        <!-- Sonrisa -->
+        <path d="M90 92Q100 100 110 92" stroke="#0f172a" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <!-- Auriculares / Headset -->
+        <path d="M65 80C65 58 80 42 100 42C120 42 135 58 135 80" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <rect x="60" y="72" width="10" height="18" rx="4" fill="#38bdf8"/>
+        <rect x="130" y="72" width="10" height="18" rx="4" fill="#38bdf8"/>
+        <path d="M135 82L118 96" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="116" cy="97" r="3" fill="#22c55e"/>
+      </svg>
+
+      <h1>Control de Gastos Inteligente</h1>
+      <p>Administra tus finanzas y analiza tu presupuesto conversando directamente con Luis, tu asistente virtual.</p>
+      <button class="btn" style="font-size: 1rem; padding: 0.75rem 1.8rem;" onclick="mostrarIA()"> Panel Pro</button>
+    </div>
+
+    <!-- Paso 2: Panel IA -->
+    <div id="ai-view" class="ai-section hidden">
+      
+      <div class="metrics-top-bar">
+        <div class="metric-card">
+          <div class="metric-title" id="title-balance">Disponible</div>
+          <div class="metric-value balance" id="metric-balance">$0.00</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-title">Por Pagar</div>
+          <div class="metric-value deuda" id="metric-deuda">$0.00</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-title">Pagado</div>
+          <div class="metric-value" id="metric-pagado" style="color: #38bdf8;">$0.00</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-title">Gasto Total</div>
+          <div class="metric-value gasto" id="metric-gasto">$0.00</div>
+        </div>
+      </div>
+
+      <div class="chat-main-area">
+        <div class="chat-header">
+          <div>
+            <h2>🤖 Luis AI</h2>
+          </div>
+          <div style="display:flex; gap: 0.4rem; align-items:center;">
+            <button id="btn-notify" class="option-btn" style="border-color:#eab308; color:#eab308;" onclick="solicitarPermisoNotificaciones()">🔔 Activar Alertas</button>
+            <button style="background:none; border:none; color:var(--accent-main); cursor:pointer; text-decoration:underline; font-size:0.75rem;" onclick="volverInicio()">Salir</button>
+            <button class="btn-clear-chat" onclick="borrarChat()" title="Limpiar chat">🗑️ Borrar</button>
+          </div>
+        </div>
+
+        <div id="notification-banner"></div>
+
+        <div class="pinned-message">
+          <div class="options-container">
+            <button class="option-btn" onclick="abrirModalRegistro('gasto')">💸 Gasto</button>
+            <button class="option-btn" onclick="abrirModalRegistro('ingreso')">💵 Ingreso</button>
+            <button class="option-btn" onclick="abrirModalRegistro('financiado')">💳 Financiado</button>
+            <button class="option-btn" style="border-color: #f59e0b; color: #f59e0b;" onclick="ejecutarComandoPago('')">💳 Pagar</button>
+            <button class="option-btn" style="border-color: #22c55e; color: #22c55e;" onclick="abrirModalResumen()">📋 Resumen</button>
+          </div>
+        </div>
+
+        <div id="chat-box" class="chat-box"></div>
+
+        <div class="input-group">
+          <input type="text" id="user-input" class="chat-input" placeholder="Escribe 'pagar cuota', 'gasto'..." onkeypress="handleKeyPress(event)">
+          <button id="mic-btn" class="btn-mic" onclick="toggleReconocimientoVoz('chat')" title="Dictar por voz">🎙️</button>
+          <button class="btn" onclick="enviarConsulta()">Enviar</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Modal Registro -->
+  <div id="register-modal" class="edit-modal-box hidden">
+    <h3 id="reg-title">➕ Nuevo Registro</h3>
+    <input type="hidden" id="reg-categoria">
+
+    <div class="form-group">
+      <label>Concepto / Descripción:</label>
+      <div style="display: flex; gap: 0.4rem;">
+        <input type="text" id="reg-desc" placeholder="Ej: Zapatos, Sueldo...">
+        <button id="modal-mic-btn" class="btn-mic" style="height: 34px; width: 34px; font-size: 0.9rem;" onclick="toggleReconocimientoVoz('modal')" title="Dictar concepto">🎙️</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Monto por Cuota / Monto ($):</label>
+      <input type="number" id="reg-monto" step="0.01" placeholder="0.00">
+    </div>
+
+    <div class="form-group">
+      <label>Fecha de Inicio (Opcional):</label>
+      <input type="date" id="reg-fecha">
+    </div>
+
+    <div id="group-financiado" class="hidden">
+      <div class="form-group">
+        <label>Cantidad de Cuotas:</label>
+        <input type="number" id="reg-cuotas" value="3" min="1">
+      </div>
+      <div class="form-group">
+        <label>Intervalo entre cuotas (Días):</label>
+        <input type="number" id="reg-dias" value="14" min="1" placeholder="Ej: 14 para Cashea">
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem;">
+      <button class="btn" style="background: #475569;" onclick="cerrarModalRegistro()">Cancelar</button>
+      <button class="btn" onclick="guardarNuevoRegistro()">Guardar</button>
+    </div>
+  </div>
+
+  <!-- Modal Resumen -->
+  <div id="summary-modal" class="modal-overlay hidden">
+    <div class="modal-header">
+      <h2>📋 Resumen Financiero</h2>
+      <button class="btn-close" onclick="cerrarModalResumen()">✕</button>
+    </div>
+
+    <div class="modal-toolbar">
+      <div class="toolbar-group">
+        <label for="filter-month" style="font-weight: bold; color: var(--accent-main); font-size: 0.8rem;">📅 Mes:</label>
+        <input type="month" id="filter-month" onchange="alCambiarFiltroMes()" style="max-width: 140px;">
+        <button class="option-btn" onclick="limpiarFiltroMes()">Todos</button>
+      </div>
+
+      <div class="toolbar-group">
+        <button class="btn-action btn-delete" onclick="eliminarSeleccionados()" style="padding: 0.35rem 0.6rem;">🗑️ Seleccionados</button>
+        <button class="btn-action" style="background: #991b1b; color: #fff; padding: 0.35rem 0.6rem;" onclick="eliminarTodos()">⚠️ Borrar Todo</button>
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 25px; text-align: center;">
+              <input type="checkbox" id="select-all" onchange="toggleSeleccionarTodos(this)">
+            </th>
+            <th>Fecha</th>
+            <th>Tipo</th>
+            <th>Descripción</th>
+            <th>Monto ($)</th>
+            <th style="text-align: center;">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="summary-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal Editar -->
+  <div id="edit-modal" class="edit-modal-box hidden">
+    <h3>✏️ Modificar Registro</h3>
+    <input type="hidden" id="edit-index">
+    
+    <div class="form-group">
+      <label>Tipo de registro:</label>
+      <select id="edit-tipo">
+        <option value="gasto">Gasto</option>
+        <option value="ingreso">Ingreso</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Concepto / Descripción:</label>
+      <input type="text" id="edit-desc">
+    </div>
+
+    <div class="form-group">
+      <label>Monto ($):</label>
+      <input type="number" id="edit-monto" step="0.01">
+    </div>
+
+    <div class="form-group" style="flex-direction: row; align-items: center; gap: 0.5rem;">
+      <input type="checkbox" id="edit-pagado">
+      <label for="edit-pagado" style="cursor: pointer;">Saldado / Pagado</label>
+    </div>
+
+    <div style="display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem;">
+      <button class="btn" style="background: #475569;" onclick="cerrarModalEditar()">Cancelar</button>
+      <button class="btn" onclick="guardarEdicion()">Guardar</button>
+    </div>
+  </div>
+
+</body>
+</html>
