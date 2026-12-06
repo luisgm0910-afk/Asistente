@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Control de Gastos Pro - Luis AI</title>
   
 </head>
@@ -503,6 +503,184 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
  .summary-stat:last-child { grid-column:span 2; }
 }
 
+
+/* Asistente personal flotante y accesos bajo demanda */
+.pinned-message { display:none !important; }
+.chat-main-area { padding:.55rem .85rem .85rem; }
+.chat-header { margin-bottom:.55rem; }
+.chat-box { padding:1.15rem; }
+.personal-assistant-float { position:fixed; right:24px; bottom:22px; z-index:9000; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.assistant-float-trigger { display:flex; align-items:center; gap:9px; border:1px solid rgba(125,211,252,.55); border-radius:999px; padding:11px 17px; color:#f8fafc; background:linear-gradient(135deg,#075985,#2563eb); box-shadow:0 12px 35px rgba(2,132,199,.38); font-weight:750; cursor:pointer; }
+.assistant-float-icon { display:grid; place-items:center; width:25px; height:25px; border-radius:50%; background:rgba(255,255,255,.18); font-size:1.05rem; }
+.assistant-shortcuts { width:min(255px,calc(100vw - 32px)); padding:12px; border:1px solid rgba(125,211,252,.35); border-radius:16px; background:rgba(10,20,39,.97); box-shadow:0 18px 55px rgba(0,0,0,.5); display:flex; flex-direction:column; gap:8px; }
+.assistant-shortcuts.hidden { display:none; }
+.assistant-shortcuts-title { color:#bae6fd; font-size:.78rem; font-weight:800; padding:2px 3px 5px; }
+.assistant-shortcuts .option-btn { width:100%; text-align:left; padding:.58rem .7rem; font-size:.76rem; }
+@media(max-width:767px) { .personal-assistant-float { right:14px; bottom:14px; } .assistant-float-trigger { padding:10px 14px; } .chat-box { padding:.8rem; } }
+
+
+
+/* Portada profesional: sin avatar ni asistente flotante fuera del panel */
+.welcome-section { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr); align-items:center; justify-content:center; gap:clamp(2rem,5vw,5rem); max-width:1100px; margin:0 auto; text-align:left; }
+.welcome-brand-mark { width:100%; max-width:520px; padding:clamp(1.2rem,3vw,2rem); border:1px solid rgba(148,163,184,.2); border-radius:24px; background:linear-gradient(145deg,rgba(30,41,59,.88),rgba(8,15,30,.92)); box-shadow:0 28px 75px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.05); }
+.brand-mark-top { display:flex; align-items:center; gap:12px; color:#cbd5e1; font-size:.75rem; letter-spacing:.16em; font-weight:700; }
+.brand-mark-top b { color:#7dd3fc; }
+.brand-mark-icon { display:grid; place-items:center; width:42px; height:42px; border-radius:13px; background:linear-gradient(145deg,#0ea5e9,#1d4ed8); color:white; font-size:1.5rem; font-weight:800; box-shadow:0 8px 22px rgba(14,165,233,.25); }
+.brand-chart { margin-top:2rem; padding:1.1rem; border-radius:17px; background:rgba(15,23,42,.75); border:1px solid rgba(148,163,184,.13); }
+.chart-caption span { display:block; color:#7dd3fc; font-size:.62rem; letter-spacing:.17em; font-weight:800; }
+.chart-caption b { display:block; margin-top:.45rem; color:#f8fafc; font-size:1rem; }
+.brand-chart svg { display:block; width:100%; margin-top:.65rem; overflow:visible; }
+.brand-chart-foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.55rem; color:#94a3b8; font-size:.62rem; }
+.brand-chart-foot span { display:flex; align-items:center; gap:6px; }
+.brand-chart-foot i { width:7px; height:7px; border-radius:50%; background:#38bdf8; }
+.brand-chart-foot span:nth-child(2) i { background:#fb7185; }
+.brand-chart-foot span:nth-child(3) i { background:#fbbf24; }
+.brand-side-note { display:flex; align-items:center; gap:12px; margin-top:1rem; padding:.8rem .9rem; }
+.brand-side-note>span { color:#7dd3fc; font-size:1.5rem; }
+.brand-side-note b,.brand-side-note small { display:block; }
+.brand-side-note b { color:#e2e8f0; font-size:.78rem; }
+.brand-side-note small { color:#94a3b8; font-size:.68rem; margin-top:.18rem; }
+.welcome-copy { display:flex; flex-direction:column; align-items:flex-start; gap:1.05rem; }
+.welcome-copy h1 { font-size:clamp(2.2rem,4vw,3.5rem); line-height:1.08; max-width:520px; }
+.welcome-copy p { max-width:500px; color:#cbd5e1; line-height:1.75; font-size:.98rem; }
+.welcome-copy .welcome-highlights { width:100%; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.welcome-copy .welcome-highlights div { padding:.75rem .7rem; }
+.welcome-copy .welcome-cta { margin-top:.25rem; }
+.personal-assistant-float { display:none; }
+body.panel-activo .personal-assistant-float { display:flex; }
+@media(max-width:767px) {
+ .welcome-section { display:flex; flex-direction:column; text-align:center; gap:1.25rem; padding:1.2rem; }
+ .welcome-brand-mark { max-width:420px; padding:1rem; }
+ .brand-chart { margin-top:1rem; padding:.75rem; }
+ .brand-chart svg { height:125px; }
+ .brand-chart-foot { justify-content:center; }
+ .welcome-copy { align-items:center; gap:.85rem; }
+ .welcome-copy h1 { font-size:2rem; }
+ .welcome-copy p { font-size:.88rem; }
+ .welcome-copy .welcome-highlights { gap:.35rem; }
+ .welcome-copy .welcome-highlights div { align-items:center; text-align:center; padding:.65rem .4rem; }
+ .welcome-copy .welcome-highlights b { font-size:.73rem; }
+ .welcome-copy .welcome-highlights small { font-size:.58rem; }
+ .welcome-copy .welcome-cta { justify-content:center; }
+}
+
+
+
+/* ===== Adaptación móvil integral ===== */
+@media (max-width: 767px) {
+  html { min-height:100%; scroll-behavior:smooth; }
+  body {
+    display:block; width:100%; min-height:100dvh; height:auto;
+    padding:0; overflow-x:hidden; overflow-y:auto;
+    background-attachment:scroll;
+  }
+  .card {
+    display:flex; flex-direction:column; width:100%; max-width:none;
+    height:auto; min-height:100dvh; overflow:visible;
+    border:0; border-radius:0; margin:0;
+  }
+  #welcome-view { min-height:100dvh; height:auto; overflow:visible; }
+  .welcome-section { width:100%; padding:1.1rem .9rem 1.5rem; gap:1rem; }
+  .welcome-brand-mark { width:100%; max-width:430px; border-radius:18px; }
+  .brand-mark-top { font-size:.68rem; }
+  .brand-mark-icon { width:36px; height:36px; }
+  .brand-chart { margin-top:.8rem; }
+  .brand-chart svg { height:auto; max-height:115px; }
+  .brand-chart-foot { font-size:.58rem; gap:.45rem; }
+  .brand-side-note { padding:.55rem .3rem; }
+  .welcome-copy { width:100%; }
+  .welcome-eyebrow { font-size:.58rem; letter-spacing:.12em; padding:.42rem .65rem; }
+  .welcome-copy h1 { max-width:360px; font-size:clamp(1.8rem,8vw,2.25rem); }
+  .welcome-copy p { max-width:430px; font-size:.88rem; line-height:1.55; }
+  .welcome-copy .welcome-highlights { width:100%; max-width:430px; gap:.4rem; }
+  .welcome-copy .welcome-highlights div { min-width:0; padding:.65rem .35rem; }
+  .welcome-copy .welcome-highlights b { font-size:.72rem; }
+  .welcome-copy .welcome-highlights small { font-size:.58rem; }
+  .welcome-cta { min-height:48px; width:100%; max-width:340px; }
+  .welcome-footnote { font-size:.55rem; }
+
+  #ai-view { height:auto; min-height:100dvh; overflow:visible; }
+  .metrics-period-bar { position:relative; flex-wrap:wrap; align-items:center; padding:.7rem .75rem; gap:.5rem; }
+  .metrics-period-title { min-width:0; flex:1 1 145px; }
+  .metrics-period-title b { font-size:.78rem; }
+  .metrics-period-title small { font-size:.64rem; }
+  .metrics-month-control { width:100%; justify-content:space-between; font-size:.7rem; }
+  .metrics-month-control input { width:min(70%,220px); min-height:42px; font-size:16px; }
+  .metrics-top-bar {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    overflow:visible; padding:.55rem .65rem; gap:.45rem;
+  }
+  .metric-card { min-height:70px; padding:.6rem .55rem; border-radius:11px; }
+  .metric-card:last-child { grid-column:span 2; }
+  .metric-title { white-space:normal; overflow:visible; text-overflow:clip; font-size:.62rem; min-height:1.5em; }
+  .metric-value { font-size:1rem; line-height:1.2; }
+
+  .chat-main-area { min-height:65dvh; padding:.65rem .6rem calc(5.5rem + env(safe-area-inset-bottom)); }
+  .chat-header { flex-wrap:wrap; align-items:center; gap:.55rem; }
+  .chat-header>div:last-child { width:100%; justify-content:flex-start; gap:.4rem !important; }
+  #btn-notify, .btn-clear-chat, .chat-header>div:last-child button { min-height:40px; padding:.5rem .65rem; font-size:.7rem !important; }
+  .chat-box { min-height:38dvh; max-height:none; padding:.75rem; gap:.65rem; }
+  .message { max-width:100%; font-size:.88rem; line-height:1.45; overflow-wrap:anywhere; }
+  .input-group { position:sticky; bottom:0; z-index:5; padding:.45rem; margin:0 -.1rem; background:rgba(15,23,42,.97); border:1px solid rgba(148,163,184,.18); border-radius:12px; }
+  .chat-input { min-width:0; min-height:46px; font-size:16px !important; }
+  .input-group .btn { min-height:46px; padding:.6rem .8rem; }
+
+  .personal-assistant-float { right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); }
+  .assistant-float-trigger { min-height:48px; padding:10px 15px; }
+  .assistant-shortcuts { max-height:65dvh; overflow-y:auto; }
+
+  .edit-modal-box {
+    top:auto; left:0; bottom:0; transform:none;
+    width:100%; max-width:none; max-height:88dvh;
+    overflow-y:auto; border-radius:18px 18px 0 0;
+    padding:1rem .9rem calc(1rem + env(safe-area-inset-bottom));
+  }
+  .edit-modal-box h3 { font-size:1.05rem; }
+  .form-group { margin-bottom:.8rem; gap:.35rem; }
+  .form-group label { font-size:.8rem; }
+  .form-group input, .form-group select { min-height:46px; font-size:16px; }
+  .edit-modal-box > div[style*="justify-content: flex-end"] { position:sticky; bottom:-1rem; padding:.7rem 0 .1rem; background:#1e293b; }
+  .edit-modal-box > div[style*="justify-content: flex-end"] .btn { flex:1; min-height:46px; }
+
+  .modal-overlay { padding:calc(.5rem + env(safe-area-inset-top)) .45rem calc(.5rem + env(safe-area-inset-bottom)); }
+  .modal-header { gap:.5rem; }
+  .modal-header h2 { font-size:1rem; line-height:1.25; }
+  .modal-toolbar { padding:.55rem; gap:.55rem; }
+  .toolbar-group { justify-content:flex-start; gap:.4rem; }
+  .toolbar-group input { min-height:42px; font-size:16px; }
+  .toolbar-group button { min-height:40px; }
+  .summary-overview { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; }
+  .summary-stat { padding:.6rem; }
+  .summary-stat span { font-size:.62rem; }
+  .summary-stat b { font-size:.88rem; }
+  .summary-stat:last-child { grid-column:span 2; }
+  .summary-period-caption { font-size:.68rem; }
+  .modal-body { overflow:auto; -webkit-overflow-scrolling:touch; }
+  .modal-body table { min-width:620px; }
+  .modal-body th, .modal-body td { padding:.6rem .45rem; font-size:.72rem; }
+  .chat-debt-item { flex-wrap:wrap; gap:.55rem; padding:.7rem; font-size:.82rem; }
+  .chat-debt-item button { min-height:40px; }
+}
+
+@media (max-width:380px) {
+  .welcome-copy .welcome-highlights { grid-template-columns:1fr; max-width:260px; }
+  .welcome-copy .welcome-highlights div { flex-direction:row; align-items:center; justify-content:flex-start; gap:.55rem; text-align:left; }
+  .welcome-copy .welcome-highlights small { margin-left:auto; }
+  .metrics-top-bar { gap:.35rem; padding:.45rem; }
+  .metric-card { min-height:66px; padding:.5rem .4rem; }
+  .metric-value { font-size:.9rem; }
+  .chat-header>div:last-child { gap:.3rem !important; }
+  #btn-notify, .btn-clear-chat, .chat-header>div:last-child button { font-size:.64rem !important; }
+}
+
+@media (max-height:620px) and (max-width:767px) {
+  .welcome-section { min-height:100dvh; }
+  .welcome-brand-mark { max-width:330px; }
+  .brand-chart svg { max-height:80px; }
+  .welcome-copy { gap:.55rem; }
+  .welcome-copy h1 { font-size:1.65rem; }
+}
+
 </style>
 <body>
 
@@ -510,40 +688,33 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
     
     <!-- Paso 1: Vista Bienvenida con Avatar -->
     <div id="welcome-view" class="welcome-section">
-      <svg class="assistant-avatar" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="100" cy="100" r="90" fill="#1e293b" stroke="#38bdf8" stroke-width="4"/>
-        <circle cx="100" cy="100" r="75" fill="#0f172a"/>
-        <!-- Cuerpo -->
-        <path d="M45 165C45 135 70 120 100 120C130 120 155 135 155 165V175H45V165Z" fill="#1e3a8a"/>
-        <!-- Traje / Corbata -->
-        <path d="M85 120L100 145L115 120" fill="#f8fafc"/>
-        <path d="M97 125L100 150L103 125" fill="#ef4444"/>
-        <!-- Cabeza y Cabello -->
-        <circle cx="100" cy="80" r="32" fill="#fcd34d"/>
-        <path d="M68 80C68 55 80 45 100 45C120 45 132 55 132 80C132 60 120 50 100 50C80 50 68 60 68 80Z" fill="#334155"/>
-        <!-- Ojos -->
-        <circle cx="88" cy="78" r="4" fill="#0f172a"/>
-        <circle cx="112" cy="78" r="4" fill="#0f172a"/>
-        <!-- Sonrisa -->
-        <path d="M90 92Q100 100 110 92" stroke="#0f172a" stroke-width="3" stroke-linecap="round" fill="none"/>
-        <!-- Auriculares / Headset -->
-        <path d="M65 80C65 58 80 42 100 42C120 42 135 58 135 80" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" fill="none"/>
-        <rect x="60" y="72" width="10" height="18" rx="4" fill="#38bdf8"/>
-        <rect x="130" y="72" width="10" height="18" rx="4" fill="#38bdf8"/>
-        <path d="M135 82L118 96" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="116" cy="97" r="3" fill="#22c55e"/>
-      </svg>
-
-      <div class="welcome-eyebrow">✦ TU CENTRO DE CONTROL FINANCIERO</div>
-      <h1>Tu dinero, bajo control.</h1>
-      <p>Registra ingresos, controla tus gastos y organiza tus compras a crédito desde un solo lugar. Luis AI te ayuda a entender cómo se mueve tu dinero.</p>
-      <div class="welcome-highlights">
-        <div><span>↗</span><b>Ingresos</b><small>Control mensual</small></div>
-        <div><span>◈</span><b>Gastos</b><small>Seguimiento claro</small></div>
-        <div><span>▤</span><b>Créditos</b><small>Cuotas organizadas</small></div>
+      <div class="welcome-brand-mark" aria-hidden="true">
+        <div class="brand-mark-top"><span class="brand-mark-icon">F</span><span>FINANZAS <b>PERSONALES</b></span></div>
+        <div class="brand-chart">
+          <div class="chart-caption"><span>CONTROL FINANCIERO</span><b>Tu progreso, claro y organizado</b></div>
+          <svg viewBox="0 0 520 190" role="img" aria-label="Gráfico financiero ilustrativo">
+            <defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".3"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient></defs>
+            <path d="M20 145H500M20 100H500M20 55H500" stroke="#64748b" stroke-opacity=".22" stroke-dasharray="4 7"/>
+            <path d="M20 150 C80 140 95 115 145 123 S220 90 265 101 S340 55 380 70 S450 28 500 18 L500 180 L20 180Z" fill="url(#chartFill)"/>
+            <path d="M20 150 C80 140 95 115 145 123 S220 90 265 101 S340 55 380 70 S450 28 500 18" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle cx="500" cy="18" r="6" fill="#7dd3fc" stroke="#0f172a" stroke-width="3"/>
+          </svg>
+          <div class="brand-chart-foot"><span><i></i> Ingresos</span><span><i></i> Gastos</span><span><i></i> Compras a crédito</span></div>
+        </div>
+        <div class="brand-side-note"><span>◎</span><div><b>Una visión completa</b><small>Decisiones financieras con información ordenada.</small></div></div>
       </div>
-      <button class="btn welcome-cta" onclick="mostrarIA()">Abrir mi panel financiero <span>→</span></button>
-      <small class="welcome-footnote">SEGUIMIENTO PERSONAL · USD · ASISTENTE LUIS AI</small>
+      <div class="welcome-copy">
+        <div class="welcome-eyebrow">TU ESPACIO FINANCIERO PERSONAL</div>
+        <h1>Administra tu dinero con claridad.</h1>
+        <p>Un solo lugar para registrar tus ingresos, controlar tus gastos y dar seguimiento a tus compras a crédito.</p>
+        <div class="welcome-highlights">
+          <div><span>↗</span><b>Ingresos</b><small>Control mensual</small></div>
+          <div><span>◈</span><b>Gastos</b><small>Seguimiento claro</small></div>
+          <div><span>▤</span><b>Créditos</b><small>Cuotas organizadas</small></div>
+        </div>
+        <button class="btn welcome-cta" onclick="mostrarIA()">Acceder a mi panel <span>→</span></button>
+        <small class="welcome-footnote">PRIVADO · MONEDA USD · CONTROL PERSONAL</small>
+      </div>
     </div>
 
     <!-- Paso 2: Panel IA -->
@@ -589,13 +760,26 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
 
         <div class="input-group">
           <input type="text" id="user-input" class="chat-input" placeholder="Escribe 'pagar cuota', 'gasto'..." onkeypress="handleKeyPress(event)">
-          <button id="mic-btn" class="btn-mic" onclick="toggleReconocimientoVoz('chat')" title="Dictar por voz">🎙️</button>
           <button class="btn" onclick="enviarConsulta()">Enviar</button>
         </div>
       </div>
 
     </div>
 
+  </div>
+
+  <div class="personal-assistant-float" id="personal-assistant-float">
+    <div class="assistant-shortcuts hidden" id="assistant-shortcuts" aria-hidden="true">
+      <div class="assistant-shortcuts-title">Asistente personal · Atajos</div>
+      <button class="option-btn quick-income" onclick="abrirModalRegistro('ingreso');toggleAtajosAsistente(false)">💵 Registrar ingreso</button>
+      <button class="option-btn quick-expense" onclick="abrirModalRegistro('gasto');toggleAtajosAsistente(false)">💸 Registrar gasto</button>
+      <button class="option-btn quick-credit" onclick="abrirModalRegistro('financiado');toggleAtajosAsistente(false)">💳 Compra a crédito</button>
+      <button class="option-btn" onclick="ejecutarComandoPago('');toggleAtajosAsistente(false)">💳 Pagar cuota</button>
+      <button class="option-btn" onclick="abrirModalResumen();toggleAtajosAsistente(false)">📋 Ver resumen</button>
+    </div>
+    <button class="assistant-float-trigger" type="button" onclick="toggleAtajosAsistente()" aria-label="Abrir asistente personal" aria-expanded="false">
+      <span class="assistant-float-icon">✦</span><span>Asistente</span>
+    </button>
   </div>
 
   <!-- Modal Registro -->
@@ -605,10 +789,7 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
 
     <div class="form-group">
       <label>Concepto / Descripción:</label>
-      <div style="display: flex; gap: 0.4rem;">
-        <input type="text" id="reg-desc" placeholder="Ej: Zapatos...">
-        <button id="modal-mic-btn" class="btn-mic" style="height: 34px; width: 34px; font-size: 0.9rem;" onclick="toggleReconocimientoVoz('modal')" title="Dictar concepto">🎙️</button>
-      </div>
+      <input type="text" id="reg-desc" placeholder="Ej: Zapatos...">
     </div>
 
     <div id="group-ingreso-extra" class="form-group hidden">
@@ -710,6 +891,23 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
     </div>
   </div>
 
+  <!-- Modal de cuotas pendientes -->
+  <div id="payment-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title">
+    <div class="modal-header">
+      <h2 id="payment-modal-title">💳 Cuotas pendientes de pago</h2>
+      <button class="btn-close" onclick="cerrarModalPago()" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal-toolbar">
+      <div class="toolbar-group"><span id="payment-period-label">Cuotas vencidas o de los últimos 7 días</span></div>
+      <div class="toolbar-group"><button class="option-btn" id="payment-more-btn" onclick="mostrarTodasLasCuotas()">Ver más</button></div>
+    </div>
+    <div class="modal-body">
+      <div id="payment-list" class="chat-debt-list"></div>
+      <p id="payment-empty" class="hidden" style="text-align:center;color:var(--text-muted);padding:1rem;">No tienes cuotas pendientes en este período. ¡Todo al día! 🎉</p>
+    </div>
+    <div style="display:flex;justify-content:flex-end;padding:.8rem 1rem;"><button class="btn" style="background:#475569;" onclick="cerrarModalPago()">Salir</button></div>
+  </div>
+
   <!-- Modal Editar -->
   <div id="edit-modal" class="edit-modal-box hidden">
     <h3>✏️ Modificar Registro</h3>
@@ -771,12 +969,12 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
       document.getElementById('metrics-month').value = mesActual;
 
       actualizarMetricas();
-      inicializarVoz();
       verificarEstadoNotificaciones();
       setInterval(verificarDeudasYNotificar, 30000); 
     });
 
     function mostrarIA() {
+      document.body.classList.add('panel-activo');
       document.getElementById('welcome-view').classList.add('hidden');
       document.getElementById('ai-view').classList.remove('hidden');
       actualizarMetricas();
@@ -784,6 +982,8 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
     }
 
     function volverInicio() {
+      document.body.classList.remove('panel-activo');
+      toggleAtajosAsistente(false);
       document.getElementById('ai-view').classList.add('hidden');
       document.getElementById('welcome-view').classList.remove('hidden');
     }
@@ -825,7 +1025,7 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
       const hoy = new Date();
       hoy.setHours(0,0,0,0);
 
-      const porPagar = transacciones.filter(t => t.tipo === 'gasto' && !t.pagado);
+      const porPagar = transacciones.filter(t => t.financiado === true && t.tipo === 'gasto' && !t.pagado);
       let vencidas = [];
       let porVencerHoy = [];
 
@@ -1099,7 +1299,7 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
           desc: desc,
           monto: monto,
           fecha: fechaGasto,
-          pagado: categoria === 'ingreso'
+          pagado: true
         });
       }
 
@@ -1139,10 +1339,20 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
     }
 
     function limpiarFiltroMes() {
-      document.getElementById('filter-month').value = '';
-      document.getElementById('metrics-month').value = '';
+      const mesActual = fechaLocalISO(new Date()).slice(0, 7);
+      document.getElementById('filter-month').value = mesActual;
+      document.getElementById('metrics-month').value = mesActual;
       actualizarMetricas();
       renderizarResumen();
+    }
+
+    function toggleAtajosAsistente(forzar) {
+      const panel = document.getElementById('assistant-shortcuts');
+      const trigger = document.querySelector('.assistant-float-trigger');
+      const abrir = typeof forzar === 'boolean' ? forzar : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !abrir);
+      panel.setAttribute('aria-hidden', String(!abrir));
+      trigger.setAttribute('aria-expanded', String(abrir));
     }
 
     function renderizarResumen() {
@@ -1163,7 +1373,7 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
         .reduce((suma, t) => suma + Number(t.monto || 0), 0);
       const totalCredito = registrosFiltrados.filter(t => t.financiado === true)
         .reduce((suma, t) => suma + Number(t.monto || 0), 0);
-      const totalPendiente = registrosFiltrados.filter(t => t.tipo !== 'ingreso' && !t.pagado)
+      const totalPendiente = registrosFiltrados.filter(t => t.financiado === true && !t.pagado)
         .reduce((suma, t) => suma + Number(t.monto || 0), 0);
       const balancePeriodo = totalIngresos - totalGastos;
       document.getElementById('summary-income').textContent = `$${totalIngresos.toFixed(2)}`;
@@ -1185,11 +1395,11 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
           const esCredito = t.financiado === true || t.financiadoInicial === true;
           const badgeClass = esCredito ? 'badge-credit' : (t.tipo === 'ingreso' ? 'badge-ingreso' : 'badge-gasto');
           const tipoTexto = esCredito ? 'Compra a crédito' : (t.tipo === 'ingreso' ? 'Ingreso' : 'Gasto');
-          const rowClass = t.pagado ? 'row-paid' : '';
+          const rowClass = (t.pagado || t.financiado !== true) ? 'row-paid' : '';
 
-          const btnEstado = t.pagado 
+          const btnEstado = esCredito ? (t.pagado
             ? `<button class="btn-action btn-status-paid" onclick="toggleEstadoPago(${indexReal})">✅</button>`
-            : `<button class="btn-action btn-status-pending" onclick="toggleEstadoPago(${indexReal})">⏳</button>`;
+            : `<button class="btn-action btn-status-pending" onclick="toggleEstadoPago(${indexReal})">⏳</button>`) : '';
           
           tbody.innerHTML += `
             <tr class="${rowClass}">
@@ -1243,44 +1453,63 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    function ejecutarComandoPago(busqueda = '') {
-      let deudasPendientes = [];
-      transacciones.forEach((t, index) => {
-        if (t.tipo === 'gasto' && !t.pagado) {
-          if (busqueda === '' || t.desc.toLowerCase().includes(busqueda.toLowerCase())) {
-            deudasPendientes.push({ index, desc: t.desc, monto: t.monto, fecha: fechaDeRegistro(t.fecha) });
-          }
-        }
-      });
+    let mostrarTodasCuotas = false;
 
-      const chatBox = document.getElementById('chat-box');
-      const aiMsg = document.createElement('div');
-      aiMsg.className = 'message ai';
-
-      if (deudasPendientes.length === 0) {
-        aiMsg.innerHTML = `<b>Luis:</b> No tienes cuotas o gastos pendientes por pagar${busqueda ? ` con el término <b>"${busqueda}"</b>` : ''}. ¡Al día! 🎉`;
-      } else {
-        let htmlDeudas = `<b>Luis:</b> Cuotas y gastos pendientes por tildar:`;
-        htmlDeudas += `<div class="chat-debt-list">`;
-        deudasPendientes.forEach(d => {
-          const fechaFmt = d.fecha.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' });
-          htmlDeudas += `
-            <div class="chat-debt-item">
-              <div>
-                <div><b>${escaparHTML(d.desc)}</b></div>
-                <div style="font-size:0.68rem; color:var(--text-muted);">$${d.monto.toFixed(2)} — ${fechaFmt}</div>
-              </div>
-              <button class="btn-action btn-status-pending" onclick="pagarDesdeChat(${d.index}, this)">Pagar</button>
-            </div>
-          `;
-        });
-        htmlDeudas += `</div>`;
-        aiMsg.innerHTML = htmlDeudas;
-      }
-
-      chatBox.appendChild(aiMsg);
-      chatBox.scrollTop = chatBox.scrollHeight;
+    function abrirModalPago() {
+      mostrarTodasCuotas = false;
+      renderizarCuotasPago();
+      document.getElementById('payment-modal').classList.remove('hidden');
     }
+
+    function cerrarModalPago() {
+      document.getElementById('payment-modal').classList.add('hidden');
+    }
+
+    function mostrarTodasLasCuotas() {
+      mostrarTodasCuotas = true;
+      renderizarCuotasPago();
+    }
+
+    function renderizarCuotasPago() {
+      const lista = document.getElementById('payment-list');
+      const vacio = document.getElementById('payment-empty');
+      const botonMas = document.getElementById('payment-more-btn');
+      const etiqueta = document.getElementById('payment-period-label');
+      const hoy = new Date(); hoy.setHours(0,0,0,0);
+      const limite = new Date(hoy); limite.setDate(limite.getDate() - 6);
+      const pendientes = transacciones.map((t,index)=>({t,index}))
+        .filter(x => x.t.financiado === true && x.t.tipo === 'gasto' && !x.t.pagado)
+        .sort((a,b)=>fechaDeRegistro(a.t.fecha)-fechaDeRegistro(b.t.fecha));
+      const visibles = mostrarTodasCuotas ? pendientes : pendientes.filter(x => {
+        const f = fechaDeRegistro(x.t.fecha); f.setHours(0,0,0,0);
+        return f >= limite && f <= hoy;
+      });
+      etiqueta.textContent = mostrarTodasCuotas ? 'Todas las cuotas pendientes' : 'Cuotas vencidas o correspondientes a los últimos 7 días';
+      botonMas.classList.toggle('hidden', mostrarTodasCuotas || pendientes.length === visibles.length);
+      lista.innerHTML = '';
+      vacio.classList.toggle('hidden', visibles.length > 0);
+      visibles.forEach(({t,index}) => {
+        const fecha = fechaDeRegistro(t.fecha);
+        const item = document.createElement('div'); item.className = 'chat-debt-item';
+        const info = document.createElement('div');
+        const titulo = document.createElement('div'); const strong = document.createElement('b');
+        strong.textContent = t.desc || 'Cuota'; titulo.appendChild(strong);
+        const detalle = document.createElement('div');
+        detalle.style.cssText = 'font-size:.72rem;color:var(--text-muted);';
+        detalle.textContent = `$${Number(t.monto||0).toFixed(2)} · ${fecha.toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'})}`;
+        info.append(titulo,detalle);
+        const pagar = document.createElement('button'); pagar.className = 'btn-action btn-status-pending'; pagar.textContent = 'Pagar';
+        pagar.onclick = () => {
+          transacciones[index].pagado = true;
+          localStorage.setItem('transacciones', JSON.stringify(transacciones));
+          actualizarMetricas(); renderizarCuotasPago();
+          if (!document.getElementById('summary-modal').classList.contains('hidden')) renderizarResumen();
+        };
+        item.append(info,pagar); lista.appendChild(item);
+      });
+    }
+
+    function ejecutarComandoPago() { abrirModalPago(); }
 
     function toggleSeleccionarTodos(masterCheckbox) {
       const checkboxes = document.querySelectorAll('.row-checkbox');
@@ -1429,7 +1658,9 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
     }
 
     function actualizarMetricas() {
-      const mesFiltro = document.getElementById('filter-month').value;
+      const mesFiltro = document.getElementById('filter-month').value || fechaLocalISO(new Date()).slice(0, 7);
+      document.getElementById('filter-month').value = mesFiltro;
+      document.getElementById('metrics-month').value = mesFiltro;
       const etiquetaPeriodo = document.getElementById('metrics-period-label');
       if (etiquetaPeriodo) {
         etiquetaPeriodo.textContent = mesFiltro
@@ -1457,7 +1688,7 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
           ingresos += t.monto;
         } else {
           gastosTotales += t.monto;
-          if (t.pagado) {
+          if (t.pagado || t.financiado !== true) {
             gastosPagados += t.monto;
           } else {
             gastosPendientes += t.monto;
@@ -1498,12 +1729,20 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
         `;
       }
 
+      if (gastosTotales > ingresos) {
+        const exceso = gastosTotales - ingresos;
+        banner.innerHTML += `
+          <div class="notification-alert urgent" role="alert" style="margin-top:.35rem;">
+            <span>⚠️ <b>Te estás excediendo en tus gastos este mes.</b> Superas tus ingresos por $${exceso.toFixed(2)}.</span>
+          </div>`;
+      }
+
       const dineroDisponible = ingresos - gastosTotales;
       const comprasCredito = registrosFiltrados
         .filter(t => t.financiado === true)
         .reduce((suma, t) => suma + Number(t.monto || 0), 0);
       const cuotasHoy = registrosFiltrados.filter(t =>
-        t.tipo === 'gasto' && !t.pagado &&
+        t.financiado === true && t.tipo === 'gasto' && !t.pagado &&
         fechaLocalISO(fechaDeRegistro(t.fecha)) === fechaLocalISO(new Date())
       ).length;
 
@@ -1517,6 +1756,24 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
       document.getElementById('metric-hoy').textContent = String(cuotasHoy);
       document.getElementById('metric-gasto').textContent = `$${gastosTotales.toFixed(2)}`;
     }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key !== 'Escape') return;
+      const ids = ['income-concept-modal','payment-modal','summary-modal','edit-modal','register-modal'];
+      for (const id of ids) {
+        const modal = document.getElementById(id);
+        if (modal && !modal.classList.contains('hidden')) {
+          if (id === 'income-concept-modal') cerrarSelectorConceptoIngreso();
+          else if (id === 'payment-modal') cerrarModalPago();
+          else if (id === 'summary-modal') cerrarModalResumen();
+          else if (id === 'edit-modal') cerrarModalEditar();
+          else if (id === 'register-modal') cerrarModalRegistro();
+          e.preventDefault(); return;
+        }
+      }
+      const shortcuts = document.getElementById('assistant-shortcuts');
+      if (shortcuts && !shortcuts.classList.contains('hidden')) toggleAtajosAsistente(false);
+    });
 
     function handleKeyPress(e) {
       if (e.key === 'Enter') enviarConsulta();
