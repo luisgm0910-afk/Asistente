@@ -450,6 +450,57 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
   .chat-main-area { padding:.45rem; }
 }
 
+
+
+/* ===== Panel financiero: jerarquía visual y resumen mensual ===== */
+.welcome-section { gap:1.05rem; position:relative; }
+.welcome-eyebrow { color:#7dd3fc; font-size:.72rem; font-weight:800; letter-spacing:.19em; padding:.5rem .85rem; border:1px solid rgba(56,189,248,.28); border-radius:999px; background:rgba(8,47,73,.35); }
+.welcome-section h1 { max-width:760px; font-size:clamp(2.2rem,5vw,3.7rem); }
+.welcome-section p { max-width:620px; font-size:1rem; color:#cbd5e1; }
+.welcome-highlights { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; width:min(650px,100%); margin:.45rem 0; }
+.welcome-highlights div { display:flex; flex-direction:column; align-items:flex-start; gap:.22rem; text-align:left; padding:.85rem 1rem; border:1px solid rgba(148,163,184,.2); border-radius:13px; background:rgba(15,23,42,.58); }
+.welcome-highlights span { color:#7dd3fc; font-size:1.2rem; }
+.welcome-highlights b { font-size:.88rem; color:#f8fafc; }
+.welcome-highlights small { font-size:.7rem; color:#94a3b8; }
+.welcome-cta { display:flex; align-items:center; gap:1rem; padding:.85rem 1.35rem; font-size:.95rem; }
+.welcome-cta span { font-size:1.2rem; }
+.welcome-footnote { color:#64748b; font-size:.62rem; letter-spacing:.15em; }
+.metrics-period-bar { display:flex; align-items:center; justify-content:space-between; gap:.8rem; padding:.65rem .9rem; background:rgba(15,23,42,.97); border-bottom:1px solid var(--border-color); }
+.metrics-period-title { display:flex; align-items:center; gap:.65rem; }
+.metrics-period-title b { display:block; font-size:.83rem; color:#e2e8f0; }
+.metrics-period-title small { display:block; color:#94a3b8; font-size:.68rem; margin-top:.12rem; }
+.period-dot { width:9px; height:9px; border-radius:50%; background:#38bdf8; box-shadow:0 0 12px rgba(56,189,248,.65); }
+.metrics-month-control { display:flex; align-items:center; gap:.45rem; color:#94a3b8; font-size:.72rem; white-space:nowrap; }
+.metrics-month-control input { width:145px; min-height:34px; padding:.35rem .5rem; font-size:.75rem; }
+.metrics-top-bar { padding:.65rem .85rem; }
+.option-btn.quick-income { border-color:#22c55e; color:#86efac; background:rgba(20,83,45,.22); }
+.option-btn.quick-expense { border-color:#fb7185; color:#fda4af; background:rgba(136,19,55,.18); }
+.option-btn.quick-credit { border-color:#f59e0b; color:#fcd34d; background:rgba(120,53,15,.2); }
+.summary-overview { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.55rem; margin-bottom:.55rem; }
+.summary-stat { min-width:0; padding:.7rem .75rem; border:1px solid rgba(148,163,184,.18); border-radius:10px; background:linear-gradient(145deg,rgba(30,41,59,.96),rgba(15,23,42,.94)); }
+.summary-stat span { display:block; color:#94a3b8; font-size:.65rem; margin-bottom:.35rem; }
+.summary-stat b { display:block; font-size:clamp(.85rem,1.4vw,1.08rem); overflow-wrap:anywhere; }
+.summary-stat.income b { color:#4ade80; }
+.summary-stat.expense b { color:#fb7185; }
+.summary-stat.credit b { color:#fbbf24; }
+.summary-stat.balance b { color:#38bdf8; }
+.summary-stat.pending b { color:#c4b5fd; }
+.summary-period-caption { color:#94a3b8; font-size:.72rem; padding:.15rem .1rem .45rem; }
+.badge-credit { background:rgba(245,158,11,.17); color:#fbbf24; padding:.16rem .38rem; border-radius:5px; font-size:.68rem; font-weight:700; white-space:nowrap; }
+.badge-type { display:inline-block; min-width:64px; text-align:center; }
+@media(max-width:767px) {
+ .welcome-highlights { gap:.4rem; }
+ .welcome-highlights div { padding:.65rem .55rem; }
+ .welcome-highlights b { font-size:.78rem; }
+ .welcome-highlights small { font-size:.62rem; }
+ .metrics-period-bar { padding:.55rem .65rem; }
+ .metrics-period-title b { font-size:.75rem; }
+ .metrics-month-control { font-size:.65rem; }
+ .metrics-month-control input { width:125px; }
+ .summary-overview { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .summary-stat:last-child { grid-column:span 2; }
+}
+
 </style>
 <body>
 
@@ -481,14 +532,25 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
         <circle cx="116" cy="97" r="3" fill="#22c55e"/>
       </svg>
 
-      <h1>Control de Gastos Inteligente</h1>
-      <p>Administra tus finanzas y analiza tu presupuesto conversando directamente con Luis, tu asistente virtual.</p>
-      <button class="btn" style="font-size: 1rem; padding: 0.75rem 1.8rem;" onclick="mostrarIA()"> Panel Pro</button>
+      <div class="welcome-eyebrow">✦ TU CENTRO DE CONTROL FINANCIERO</div>
+      <h1>Tu dinero, bajo control.</h1>
+      <p>Registra ingresos, controla tus gastos y organiza tus compras a crédito desde un solo lugar. Luis AI te ayuda a entender cómo se mueve tu dinero.</p>
+      <div class="welcome-highlights">
+        <div><span>↗</span><b>Ingresos</b><small>Control mensual</small></div>
+        <div><span>◈</span><b>Gastos</b><small>Seguimiento claro</small></div>
+        <div><span>▤</span><b>Créditos</b><small>Cuotas organizadas</small></div>
+      </div>
+      <button class="btn welcome-cta" onclick="mostrarIA()">Abrir mi panel financiero <span>→</span></button>
+      <small class="welcome-footnote">SEGUIMIENTO PERSONAL · USD · ASISTENTE LUIS AI</small>
     </div>
 
     <!-- Paso 2: Panel IA -->
     <div id="ai-view" class="ai-section hidden">
       
+      <div class="metrics-period-bar">
+        <div class="metrics-period-title"><span class="period-dot"></span><div><b>Indicadores financieros</b><small id="metrics-period-label">Resumen del mes</small></div></div>
+        <label class="metrics-month-control">Mes <input type="month" id="metrics-month" onchange="alCambiarMesIndicadores()"></label>
+      </div>
       <div class="metrics-top-bar">
         <div class="metric-card metric-income"><div class="metric-title">Ingresos</div><div class="metric-value" id="metric-ingresos">$0.00</div></div>
         <div class="metric-card metric-expense"><div class="metric-title">Gastos</div><div class="metric-value gasto" id="metric-gasto">$0.00</div></div>
@@ -513,9 +575,9 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
 
         <div class="pinned-message">
           <div class="options-container">
-            <button class="option-btn" onclick="abrirModalRegistro('gasto')">💸 Gasto</button>
-            <button class="option-btn" onclick="abrirModalRegistro('ingreso')">💵 Ingreso</button>
-            <button class="option-btn" onclick="abrirModalRegistro('financiado')">💳 Financiado</button>
+            <button class="option-btn quick-income" onclick="abrirModalRegistro('ingreso')">💵 Ingreso</button>
+            <button class="option-btn quick-expense" onclick="abrirModalRegistro('gasto')">💸 Gasto</button>
+            <button class="option-btn quick-credit" onclick="abrirModalRegistro('financiado')">💳 Compras a crédito</button>
             <button class="option-btn" style="border-color: #f59e0b; color: #f59e0b;" onclick="ejecutarComandoPago('')">💳 Pagar</button>
             <button class="option-btn" style="border-color: #22c55e; color: #22c55e;" onclick="abrirModalResumen()">📋 Resumen</button>
           </div>
@@ -599,6 +661,14 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
       </div>
     </div>
 
+    <div class="summary-overview" id="summary-overview">
+      <div class="summary-stat income"><span>Ingresos</span><b id="summary-income">$0.00</b></div>
+      <div class="summary-stat expense"><span>Gastos</span><b id="summary-expense">$0.00</b></div>
+      <div class="summary-stat credit"><span>Compras a crédito</span><b id="summary-credit">$0.00</b></div>
+      <div class="summary-stat balance"><span>Balance del período</span><b id="summary-balance">$0.00</b></div>
+      <div class="summary-stat pending"><span>Pendiente por pagar</span><b id="summary-pending">$0.00</b></div>
+    </div>
+    <div class="summary-period-caption" id="summary-period-caption">Detalle de movimientos</div>
     <div class="modal-body">
       <table>
         <thead>
@@ -674,8 +744,9 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
 
     document.addEventListener('DOMContentLoaded', () => {
       const hoy = new Date();
-      const mesActual = hoy.toISOString().slice(0, 7);
+      const mesActual = fechaLocalISO(hoy).slice(0, 7);
       document.getElementById('filter-month').value = mesActual;
+      document.getElementById('metrics-month').value = mesActual;
 
       actualizarMetricas();
       inicializarVoz();
@@ -867,7 +938,7 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
       document.getElementById('reg-desc').value = '';
       document.getElementById('reg-monto').value = '';
       document.getElementById('reg-inicial').value = '0';
-      document.getElementById('reg-monto-label').textContent = tipo === 'financiado' ? 'Monto total de la compra ($):' : 'Monto ($):';
+      document.getElementById('reg-monto-label').textContent = tipo === 'financiado' ? 'Monto total de la compra a crédito ($):' : 'Monto ($):';
       document.getElementById('reg-fecha').value = ''; 
 
       if (tipo === 'ingreso') {
@@ -877,7 +948,7 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
         titulo.textContent = '💸 Gasto de Contado';
         grupoFinanciado.classList.add('hidden');
       } else if (tipo === 'financiado') {
-        titulo.textContent = '💳 Compra Financiada';
+        titulo.textContent = '💳 Nueva compra a crédito';
         grupoFinanciado.classList.remove('hidden');
       }
 
@@ -1003,12 +1074,20 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
     }
 
     function alCambiarFiltroMes() {
+      document.getElementById('metrics-month').value = document.getElementById('filter-month').value;
       actualizarMetricas();
       renderizarResumen();
     }
 
+    function alCambiarMesIndicadores() {
+      document.getElementById('filter-month').value = document.getElementById('metrics-month').value;
+      actualizarMetricas();
+      if (!document.getElementById('summary-modal').classList.contains('hidden')) renderizarResumen();
+    }
+
     function limpiarFiltroMes() {
       document.getElementById('filter-month').value = '';
+      document.getElementById('metrics-month').value = '';
       actualizarMetricas();
       renderizarResumen();
     }
@@ -1025,6 +1104,24 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
         return fechaTransaccion === mesFiltro;
       });
 
+      const totalIngresos = registrosFiltrados.filter(t => t.tipo === 'ingreso')
+        .reduce((suma, t) => suma + Number(t.monto || 0), 0);
+      const totalGastos = registrosFiltrados.filter(t => t.tipo !== 'ingreso')
+        .reduce((suma, t) => suma + Number(t.monto || 0), 0);
+      const totalCredito = registrosFiltrados.filter(t => t.financiado === true)
+        .reduce((suma, t) => suma + Number(t.monto || 0), 0);
+      const totalPendiente = registrosFiltrados.filter(t => t.tipo !== 'ingreso' && !t.pagado)
+        .reduce((suma, t) => suma + Number(t.monto || 0), 0);
+      const balancePeriodo = totalIngresos - totalGastos;
+      document.getElementById('summary-income').textContent = `$${totalIngresos.toFixed(2)}`;
+      document.getElementById('summary-expense').textContent = `$${totalGastos.toFixed(2)}`;
+      document.getElementById('summary-credit').textContent = `$${totalCredito.toFixed(2)}`;
+      document.getElementById('summary-balance').textContent = `$${balancePeriodo.toFixed(2)}`;
+      document.getElementById('summary-pending').textContent = `$${totalPendiente.toFixed(2)}`;
+      document.getElementById('summary-period-caption').textContent = mesFiltro
+        ? `Movimientos correspondientes a ${new Date(`${mesFiltro}-02T00:00:00`).toLocaleDateString('es-ES', {month:'long', year:'numeric'})}`
+        : 'Movimientos de todo el historial';
+
       if (registrosFiltrados.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 1rem;">Sin registros para este período.</td></tr>`;
       } else {
@@ -1032,7 +1129,9 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
           const indexReal = transacciones.indexOf(t);
           const fechaObj = fechaDeRegistro(t.fecha);
           const fechaFormateada = fechaObj.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: '2-digit' });
-          const badgeClass = t.tipo === 'ingreso' ? 'badge-ingreso' : 'badge-gasto';
+          const esCredito = t.financiado === true || t.financiadoInicial === true;
+          const badgeClass = esCredito ? 'badge-credit' : (t.tipo === 'ingreso' ? 'badge-ingreso' : 'badge-gasto');
+          const tipoTexto = esCredito ? 'Compra a crédito' : (t.tipo === 'ingreso' ? 'Ingreso' : 'Gasto');
           const rowClass = t.pagado ? 'row-paid' : '';
 
           const btnEstado = t.pagado 
@@ -1045,7 +1144,7 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
                 <input type="checkbox" class="row-checkbox" value="${indexReal}">
               </td>
               <td>${fechaFormateada}</td>
-              <td><span class="${badgeClass}">${t.tipo.substr(0,1).toUpperCase()}</span></td>
+              <td><span class="${badgeClass} badge-type">${tipoTexto}</span></td>
               <td>${escaparHTML(t.desc)}</td>
               <td style="font-weight: bold;">$${t.monto.toFixed(2)}</td>
               <td style="text-align: center;">
@@ -1213,16 +1312,16 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
     }
 
     function procesarComandoIA(texto) {
-      const lower = texto.toLowerCase().trim();
+      const lower = texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 
       if (lower.includes('ingreso')) {
         abrirModalRegistro('ingreso');
         return { exito: true, mensaje: '<b>Luis:</b> Formulario de <b>ingreso</b> abierto.' };
       }
 
-      if (lower.includes('financiado') || lower.includes('cuota') && !lower.includes('pagar') || lower.includes('cashea') || lower.includes('crediterotal')) {
+      if (lower.includes('compra a credito') || lower.includes('compras a credito') || lower.includes('financiado') || (lower.includes('cuota') && !lower.includes('pagar')) || lower.includes('cashea') || lower.includes('crediterotal')) {
         abrirModalRegistro('financiado');
-        return { exito: true, mensaje: '<b>Luis:</b> Formulario de <b>compra financiada</b> abierto.' };
+        return { exito: true, mensaje: '<b>Luis:</b> Formulario de <b>compra a crédito</b> abierto.' };
       }
 
       if (lower.includes('gasto') || lower.includes('compra')) {
@@ -1278,6 +1377,12 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
 
     function actualizarMetricas() {
       const mesFiltro = document.getElementById('filter-month').value;
+      const etiquetaPeriodo = document.getElementById('metrics-period-label');
+      if (etiquetaPeriodo) {
+        etiquetaPeriodo.textContent = mesFiltro
+          ? new Date(`${mesFiltro}-02T00:00:00`).toLocaleDateString('es-ES', {month:'long', year:'numeric'})
+          : 'Todos los movimientos';
+      }
       
       let ingresos = 0;
       let gastosTotales = 0;
