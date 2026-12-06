@@ -381,6 +381,8 @@
     .edit-modal-box h3 { margin-bottom: 0.65rem; color: var(--accent-main); font-size: 1rem; }
     .form-group { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.65rem; }
     .form-group label { font-size: 0.75rem; color: var(--text-muted); }
+    .income-concept-options { display:grid; grid-template-columns:1fr; gap:.5rem; }
+    .income-concept-options .btn { width:100%; min-height:43px; text-align:left; }
 
     input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--accent-main); }
 
@@ -604,9 +606,14 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
     <div class="form-group">
       <label>Concepto / Descripción:</label>
       <div style="display: flex; gap: 0.4rem;">
-        <input type="text" id="reg-desc" placeholder="Ej: Zapatos, Sueldo...">
+        <input type="text" id="reg-desc" placeholder="Ej: Zapatos...">
         <button id="modal-mic-btn" class="btn-mic" style="height: 34px; width: 34px; font-size: 0.9rem;" onclick="toggleReconocimientoVoz('modal')" title="Dictar concepto">🎙️</button>
       </div>
+    </div>
+
+    <div id="group-ingreso-extra" class="form-group hidden">
+      <label>Detalle adicional (Opcional):</label>
+      <input type="text" id="reg-extra-detalle" placeholder="Escribe un detalle si lo deseas">
     </div>
 
     <div class="form-group">
@@ -615,7 +622,7 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
     </div>
 
     <div class="form-group">
-      <label>Fecha de Inicio (Opcional):</label>
+      <label>Fecha de pago:</label>
       <input type="date" id="reg-fecha">
     </div>
 
@@ -638,6 +645,21 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
     <div style="display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem;">
       <button class="btn" style="background: #475569;" onclick="cerrarModalRegistro()">Cancelar</button>
       <button class="btn" onclick="guardarNuevoRegistro()">Guardar</button>
+    </div>
+  </div>
+
+  <!-- Selector de concepto de ingreso -->
+  <div id="income-concept-modal" class="edit-modal-box hidden" style="z-index:10002;">
+    <h3>💵 Selecciona el concepto del ingreso</h3>
+    <div class="income-concept-options">
+      <button type="button" class="btn" onclick="seleccionarConceptoIngreso('1era quincena')">1era quincena</button>
+      <button type="button" class="btn" onclick="seleccionarConceptoIngreso('2da quincena')">2da quincena</button>
+      <button type="button" class="btn" onclick="seleccionarConceptoIngreso('Bono alimentacion - Cesta ticket')">Bono alimentación (Cesta ticket)</button>
+      <button type="button" class="btn" onclick="seleccionarConceptoIngreso('Bono auditoria')">Bono auditoría</button>
+      <button type="button" class="btn" onclick="seleccionarConceptoIngreso('Ingreso extra')">Ingreso extra</button>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:.8rem;">
+      <button class="btn" style="background:#475569;" onclick="cerrarSelectorConceptoIngreso()">Cancelar</button>
     </div>
   </div>
 
@@ -923,9 +945,11 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
         document.getElementById('reg-monto').value = montoEncontrado;
 
         let conceptoLimpio = texto.replace(numeros[0], '').replace(/dólares|dolares|pesos|bolívares|bolivares/gi, '').trim();
-        document.getElementById('reg-desc').value = conceptoLimpio.charAt(0).toUpperCase() + conceptoLimpio.slice(1);
+        const destino = document.getElementById('reg-categoria').value === 'ingreso' ? document.getElementById('reg-extra-detalle') : document.getElementById('reg-desc');
+        destino.value = conceptoLimpio.charAt(0).toUpperCase() + conceptoLimpio.slice(1);
       } else {
-        document.getElementById('reg-desc').value = texto.charAt(0).toUpperCase() + texto.slice(1);
+        const destino = document.getElementById('reg-categoria').value === 'ingreso' ? document.getElementById('reg-extra-detalle') : document.getElementById('reg-desc');
+        destino.value = texto.charAt(0).toUpperCase() + texto.slice(1);
       }
     }
 
@@ -936,6 +960,10 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
       
       document.getElementById('reg-categoria').value = tipo;
       document.getElementById('reg-desc').value = '';
+      document.getElementById('reg-desc').readOnly = tipo === 'ingreso';
+      document.getElementById('reg-desc').placeholder = tipo === 'ingreso' ? 'Haz clic para elegir el concepto' : 'Ej: Zapatos...';
+      document.getElementById('reg-extra-detalle').value = '';
+      document.getElementById('group-ingreso-extra').classList.add('hidden');
       document.getElementById('reg-monto').value = '';
       document.getElementById('reg-inicial').value = '0';
       document.getElementById('reg-monto-label').textContent = tipo === 'financiado' ? 'Monto total de la compra a crédito ($):' : 'Monto ($):';
@@ -944,15 +972,38 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
       if (tipo === 'ingreso') {
         titulo.textContent = '💵 Nuevo Ingreso';
         grupoFinanciado.classList.add('hidden');
+        document.getElementById('reg-desc').onclick = abrirSelectorConceptoIngreso;
+        document.getElementById('reg-desc').onfocus = abrirSelectorConceptoIngreso;
       } else if (tipo === 'gasto') {
         titulo.textContent = '💸 Gasto de Contado';
         grupoFinanciado.classList.add('hidden');
+        document.getElementById('reg-desc').onclick = null;
+        document.getElementById('reg-desc').onfocus = null;
       } else if (tipo === 'financiado') {
         titulo.textContent = '💳 Nueva compra a crédito';
         grupoFinanciado.classList.remove('hidden');
+        document.getElementById('reg-desc').onclick = null;
+        document.getElementById('reg-desc').onfocus = null;
       }
 
       modal.classList.remove('hidden');
+    }
+
+    function abrirSelectorConceptoIngreso() {
+      document.getElementById('income-concept-modal').classList.remove('hidden');
+    }
+
+    function cerrarSelectorConceptoIngreso() {
+      document.getElementById('income-concept-modal').classList.add('hidden');
+    }
+
+    function seleccionarConceptoIngreso(concepto) {
+      document.getElementById('reg-desc').value = concepto;
+      const esExtra = concepto === 'Ingreso extra';
+      document.getElementById('group-ingreso-extra').classList.toggle('hidden', !esExtra);
+      cerrarSelectorConceptoIngreso();
+      if (esExtra) document.getElementById('reg-extra-detalle').focus();
+      else document.getElementById('reg-monto').focus();
     }
 
     function cerrarModalRegistro() {
@@ -962,7 +1013,9 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
 
     function guardarNuevoRegistro() {
       const categoria = document.getElementById('reg-categoria').value;
-      const desc = document.getElementById('reg-desc').value.trim();
+      let desc = document.getElementById('reg-desc').value.trim();
+      const detalleExtra = document.getElementById('reg-extra-detalle').value.trim();
+      if (categoria === 'ingreso' && desc === 'Ingreso extra' && detalleExtra) desc += `: ${detalleExtra}`;
       const monto = parseFloat(document.getElementById('reg-monto').value);
       const fechaInput = document.getElementById('reg-fecha').value;
 
