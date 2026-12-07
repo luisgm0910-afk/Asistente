@@ -547,7 +547,7 @@ input:focus,select:focus { border-color:var(--accent-main); box-shadow:0 0 0 3px
 .welcome-copy .welcome-highlights div { padding:.75rem .7rem; }
 .welcome-copy .welcome-cta { margin-top:.25rem; }
 .personal-assistant-float { display:none; }
-body.panel-activo .personal-assistant-float { display:flex; }
+body.panel-activo .personal-assistant-float { display:flex !important; }
 @media(max-width:767px) {
  .welcome-section { display:flex; flex-direction:column; text-align:center; gap:1.25rem; padding:1.2rem; }
  .welcome-brand-mark { max-width:420px; padding:1rem; }
@@ -752,6 +752,56 @@ body.panel-activo .personal-assistant-float { display:flex; }
 .badge-type { min-width:0; padding:.13rem .28rem; }
 .badge-credit { font-size:.64rem; }
 
+
+/* Ajustes solicitados: resumen legible, pestaña de pagados y compras ajenas */
+.summary-tabs { display:flex; gap:.45rem; margin:.1rem 0 .55rem; border-bottom:1px solid rgba(148,163,184,.2); }
+.summary-tab { border:1px solid rgba(148,163,184,.22); border-bottom:0; border-radius:8px 8px 0 0; padding:.45rem .8rem; color:#cbd5e1; background:rgba(30,41,59,.55); cursor:pointer; font-size:.75rem; font-weight:700; }
+.summary-tab.active { color:#7dd3fc; background:rgba(14,116,144,.2); border-color:rgba(56,189,248,.55); }
+#summary-modal td:nth-child(4) { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; line-height:1.2; max-height:2.4em; }
+#summary-modal tr.row-not-mine { background:rgba(168,85,247,.16) !important; }
+#summary-modal tr.row-not-mine td { border-color:rgba(192,132,252,.22); }
+.btn-not-mine { border:1px solid #a78bfa; color:#ddd6fe; background:rgba(124,58,237,.22); }
+.chat-box { display:none !important; }
+.chat-main-area { min-height:0 !important; }
+.input-group { margin-top:.4rem; }
+@media(max-width:767px) { .summary-tab { padding:.4rem .55rem; font-size:.68rem; } #summary-modal td:nth-child(4) { max-height:2.4em; } }
+
+
+/* Panel sin chat: indicadores circulares tipo gráfico */
+.metrics-top-bar {
+  display:grid !important; grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  align-items:center; justify-items:center; gap:clamp(.35rem,1.3vw,1rem);
+  padding:1rem 1.1rem !important; background:rgba(8,15,30,.82);
+}
+.metric-card {
+  position:relative; width:clamp(92px,10.5vw,142px); aspect-ratio:1/1; min-height:0 !important;
+  border-radius:50% !important; padding:.7rem !important; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  border:5px solid rgba(148,163,184,.22) !important;
+  box-shadow:0 7px 22px rgba(0,0,0,.24), inset 0 0 18px rgba(255,255,255,.035) !important;
+}
+.metric-card::before { content:""; position:absolute; inset:5px; border-radius:50%; border:1px solid rgba(255,255,255,.09); pointer-events:none; }
+.metric-income { border-color:#22c55e !important; }
+.metric-expense { border-color:#fb7185 !important; }
+.metric-credit { border-color:#f59e0b !important; }
+.metric-balance { border-color:#38bdf8 !important; }
+.metric-due { border-color:#a78bfa !important; }
+.metric-title { white-space:normal !important; text-overflow:clip !important; font-size:clamp(.55rem,.72vw,.72rem) !important; line-height:1.15; max-width:100%; }
+.metric-value { font-size:clamp(.68rem,1.05vw,1rem) !important; overflow-wrap:anywhere; line-height:1.2; }
+.chat-main-area { flex:1; min-height:0; justify-content:flex-start; padding:.6rem 1rem 1rem !important; }
+.chat-header { margin-bottom:.55rem; }
+.pinned-message { flex:1; display:flex; align-items:flex-start; justify-content:center; padding-top:clamp(.6rem,3vh,2rem); }
+.options-container { width:min(760px,100%); display:grid !important; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:.8rem !important; }
+.options-container .option-btn { min-height:62px; font-size:.9rem !important; border-radius:13px; }
+#chat-box,.input-group,.chat-box { display:none !important; }
+@media(max-width:767px) {
+ .metrics-top-bar { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:.45rem; padding:.65rem .45rem !important; }
+ .metric-card { width:clamp(86px,26vw,112px); border-width:4px !important; padding:.45rem !important; }
+ .metric-title { font-size:.56rem !important; }
+ .metric-value { font-size:.72rem !important; }
+ .options-container { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem !important; }
+ .options-container .option-btn { min-height:54px; font-size:.75rem !important; }
+}
 </style>
 <body>
 
@@ -811,7 +861,6 @@ body.panel-activo .personal-assistant-float { display:flex; }
           <div style="display:flex; gap: 0.4rem; align-items:center;">
             <button id="btn-notify" class="option-btn" style="border-color:#eab308; color:#eab308;" onclick="solicitarPermisoNotificaciones()">🔔 Activar Alertas</button>
             <button style="background:none; border:none; color:var(--accent-main); cursor:pointer; text-decoration:underline; font-size:0.75rem;" onclick="volverInicio()">Salir</button>
-            <button class="btn-clear-chat" onclick="borrarChat()" title="Limpiar chat">🗑️ Borrar</button>
           </div>
         </div>
 
@@ -827,12 +876,8 @@ body.panel-activo .personal-assistant-float { display:flex; }
           </div>
         </div>
 
-        <div id="chat-box" class="chat-box"></div>
-
-        <div class="input-group">
-          <input type="text" id="user-input" class="chat-input" placeholder="Escribe 'pagar cuota', 'gasto'..." onkeypress="handleKeyPress(event)">
-          <button class="btn" onclick="enviarConsulta()">Enviar</button>
-        </div>
+        <div id="chat-box" class="hidden" aria-hidden="true"></div>
+        <input type="hidden" id="user-input">
       </div>
 
     </div>
@@ -860,7 +905,7 @@ body.panel-activo .personal-assistant-float { display:flex; }
 
     <div class="form-group">
       <label>Concepto / Descripción:</label>
-      <input type="text" id="reg-desc" placeholder="Ej: Zapatos...">
+      <input type="text" id="reg-desc" placeholder="Ej: Zapatos..." onkeydown="manejarEnterRegistro(event,'desc')">
     </div>
 
     <div id="group-ingreso-extra" class="form-group hidden">
@@ -870,27 +915,35 @@ body.panel-activo .personal-assistant-float { display:flex; }
 
     <div class="form-group">
       <label id="reg-monto-label">Monto ($):</label>
-      <input type="number" id="reg-monto" step="0.01" placeholder="0.00">
+      <input type="number" id="reg-monto" step="0.01" placeholder="0.00" onkeydown="manejarEnterRegistro(event,'monto')">
     </div>
 
     <div class="form-group">
-      <label>Fecha de pago:</label>
-      <input type="date" id="reg-fecha">
+      <label>Fecha de pago (opcional):</label>
+      <input type="date" id="reg-fecha" onkeydown="manejarEnterRegistro(event,'fecha')">
+    </div>
+
+    <div id="group-no-mia" class="form-group" style="padding:.65rem .75rem;border:1px solid rgba(168,85,247,.35);border-radius:10px;background:rgba(88,28,135,.12);">
+      <label style="display:flex;align-items:center;gap:.55rem;cursor:pointer;">
+        <input type="checkbox" id="reg-no-mia" style="width:18px;height:18px;accent-color:#a78bfa;">
+        <span>Esta compra no es mía</span>
+      </label>
+      <small style="color:#a78bfa;">Se marcará con otro color en el resumen.</small>
     </div>
 
     <div id="group-financiado" class="hidden">
       <div class="form-group">
         <label>Pago inicial ($):</label>
-        <input type="number" id="reg-inicial" step="0.01" min="0" value="0" placeholder="0.00">
+        <input type="number" id="reg-inicial" step="0.01" min="0" value="0" placeholder="0.00" onkeydown="manejarEnterRegistro(event,'inicial')">
         <small style="color:#94a3b8;">El monto restante será el saldo deudor que se dividirá en cuotas.</small>
       </div>
       <div class="form-group">
         <label>Cantidad de Cuotas:</label>
-        <input type="number" id="reg-cuotas" value="3" min="1">
+        <input type="number" id="reg-cuotas" value="3" min="1" onkeydown="manejarEnterRegistro(event,'cuotas')">
       </div>
       <div class="form-group">
         <label>Intervalo entre cuotas (Días):</label>
-        <input type="number" id="reg-dias" value="14" min="1" placeholder="Ej: 14 para Cashea">
+        <input type="number" id="reg-dias" value="14" min="1" placeholder="Ej: 14 para Cashea" onkeydown="manejarEnterRegistro(event,'dias')">
       </div>
     </div>
 
@@ -935,6 +988,10 @@ body.panel-activo .personal-assistant-float { display:flex; }
       </div>
     </div>
 
+    <div class="summary-tabs" role="tablist" aria-label="Movimientos">
+      <button type="button" class="summary-tab active" id="tab-todos" onclick="cambiarVistaResumen('todos')">Todos los movimientos</button>
+      <button type="button" class="summary-tab" id="tab-pagados" onclick="cambiarVistaResumen('pagados')">✓ Ya pagados</button>
+    </div>
     <div class="summary-overview" id="summary-overview">
       <div class="summary-stat income"><span>Ingresos</span><b id="summary-income">$0.00</b></div>
       <div class="summary-stat expense"><span>Gastos</span><b id="summary-expense">$0.00</b></div>
@@ -969,8 +1026,7 @@ body.panel-activo .personal-assistant-float { display:flex; }
       <button class="btn-close" onclick="cerrarModalPago()" aria-label="Cerrar">✕</button>
     </div>
     <div class="modal-toolbar">
-      <div class="toolbar-group"><span id="payment-period-label">Cuotas vencidas o de los últimos 7 días</span></div>
-      <div class="toolbar-group"><button class="option-btn" id="payment-more-btn" onclick="mostrarTodasLasCuotas()">Ver más</button></div>
+      <div class="toolbar-group"><span id="payment-period-label">Cuotas vencidas y próximos 7 días</span></div>
     </div>
     <div class="modal-body">
       <div id="payment-list" class="chat-debt-list"></div>
@@ -1006,6 +1062,10 @@ body.panel-activo .personal-assistant-float { display:flex; }
       <input type="checkbox" id="edit-pagado">
       <label for="edit-pagado" style="cursor: pointer;">Saldado / Pagado</label>
     </div>
+    <div class="form-group" style="flex-direction: row; align-items: center; gap: 0.5rem;">
+      <input type="checkbox" id="edit-no-mia">
+      <label for="edit-no-mia" style="cursor: pointer;">Esta compra no es mía (marcar con otro color)</label>
+    </div>
 
     <div style="display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem;">
       <button class="btn" style="background: #475569;" onclick="cerrarModalEditar()">Cancelar</button>
@@ -1017,6 +1077,7 @@ body.panel-activo .personal-assistant-float { display:flex; }
     let recognition = null;
     let escuchando = false;
     let origenVozActual = 'chat';
+    let vistaResumenActual = 'todos';
 
     function escaparHTML(valor) {
       return String(valor ?? '').replace(/[&<>"']/g, c => ({
@@ -1118,7 +1179,7 @@ body.panel-activo .personal-assistant-float { display:flex; }
           localStorage.setItem('ultimo_aviso_financiero', firmaAviso);
         }
 
-        if (mostrarEnChat) {
+        if (mostrarEnChat && document.getElementById('chat-box')) {
           const chatBox = document.getElementById('chat-box');
           const aiMsg = document.createElement('div');
           aiMsg.className = 'message ai';
@@ -1238,7 +1299,9 @@ body.panel-activo .personal-assistant-float { display:flex; }
       document.getElementById('reg-monto').value = '';
       document.getElementById('reg-inicial').value = '0';
       document.getElementById('reg-monto-label').textContent = tipo === 'financiado' ? 'Monto total de la compra a crédito ($):' : 'Monto ($):';
-      document.getElementById('reg-fecha').value = ''; 
+      document.getElementById('reg-fecha').value = '';
+      document.getElementById('reg-no-mia').checked = false;
+      document.getElementById('group-no-mia').classList.toggle('hidden', tipo === 'ingreso');
 
       if (tipo === 'ingreso') {
         titulo.textContent = '💵 Nuevo Ingreso';
@@ -1258,6 +1321,7 @@ body.panel-activo .personal-assistant-float { display:flex; }
       }
 
       modal.classList.remove('hidden');
+      if (tipo !== 'ingreso') setTimeout(() => document.getElementById('reg-desc').focus(), 30);
     }
 
     function abrirSelectorConceptoIngreso() {
@@ -1282,6 +1346,23 @@ body.panel-activo .personal-assistant-float { display:flex; }
       document.getElementById('register-modal').classList.add('hidden');
     }
 
+    function manejarEnterRegistro(evento, campo) {
+      if (evento.key !== 'Enter') return;
+      evento.preventDefault();
+      const categoria = document.getElementById('reg-categoria').value;
+      const siguiente = {
+        desc: 'reg-monto', monto: 'reg-fecha',
+        fecha: categoria === 'financiado' ? 'reg-inicial' : null,
+        inicial: 'reg-cuotas', cuotas: 'reg-dias', dias: null
+      }[campo];
+      if (siguiente) {
+        const el = document.getElementById(siguiente);
+        if (el && !el.closest('.hidden')) { el.focus(); if (el.select) el.select(); return; }
+        if (campo === 'fecha' && categoria === 'financiado') { document.getElementById('reg-inicial').focus(); return; }
+      }
+      guardarNuevoRegistro();
+    }
+
     function guardarNuevoRegistro() {
       const categoria = document.getElementById('reg-categoria').value;
       let desc = document.getElementById('reg-desc').value.trim();
@@ -1289,6 +1370,7 @@ body.panel-activo .personal-assistant-float { display:flex; }
       if (categoria === 'ingreso' && desc === 'Ingreso extra' && detalleExtra) desc += `: ${detalleExtra}`;
       const monto = parseFloat(document.getElementById('reg-monto').value);
       const fechaInput = document.getElementById('reg-fecha').value;
+      const noMia = categoria !== 'ingreso' && document.getElementById('reg-no-mia').checked;
 
       if (!desc || isNaN(monto) || monto <= 0) {
         alert('Por favor, ingresa una descripción y un monto válido.');
@@ -1323,7 +1405,8 @@ body.panel-activo .personal-assistant-float { display:flex; }
             pagado: true,
             financiadoInicial: true,
             compraTotal: monto,
-            saldoDeudor: saldoDeudor
+            saldoDeudor: saldoDeudor,
+            noMia: noMia
           });
         }
 
@@ -1353,7 +1436,8 @@ body.panel-activo .personal-assistant-float { display:flex; }
             financiado: true,
             compraTotal: monto,
             pagoInicial: pagoInicial,
-            saldoDeudor: saldoDeudor
+            saldoDeudor: saldoDeudor,
+            noMia: noMia
           });
         }
       } else {
@@ -1370,7 +1454,9 @@ body.panel-activo .personal-assistant-float { display:flex; }
           desc: desc,
           monto: monto,
           fecha: fechaGasto,
-          pagado: true
+          pagado: categoria === 'gasto' && !!fechaInput ? false : true,
+          pagoProgramado: categoria === 'gasto' && !!fechaInput,
+          noMia: noMia
         });
       }
 
@@ -1378,15 +1464,11 @@ body.panel-activo .personal-assistant-float { display:flex; }
       actualizarMetricas();
       cerrarModalRegistro();
 
-      const chatBox = document.getElementById('chat-box');
-      const aiMsg = document.createElement('div');
-      aiMsg.className = 'message ai';
-      aiMsg.innerHTML = `<b>Luis:</b> ¡Listo! He registrado <b>"${escaparHTML(desc)}"</b> correctamente.`;
-      chatBox.appendChild(aiMsg);
-      chatBox.scrollTop = chatBox.scrollHeight;
+      // El panel ya no muestra una conversación; el registro queda guardado en el historial.
     }
 
     function abrirModalResumen() {
+      vistaResumenActual = 'todos';
       const selectAll = document.getElementById('select-all');
       if(selectAll) selectAll.checked = false;
       renderizarResumen();
@@ -1398,22 +1480,16 @@ body.panel-activo .personal-assistant-float { display:flex; }
     }
 
     function alCambiarFiltroMes() {
-      document.getElementById('metrics-month').value = document.getElementById('filter-month').value;
-      actualizarMetricas();
       renderizarResumen();
     }
 
     function alCambiarMesIndicadores() {
-      document.getElementById('filter-month').value = document.getElementById('metrics-month').value;
       actualizarMetricas();
-      if (!document.getElementById('summary-modal').classList.contains('hidden')) renderizarResumen();
     }
 
     function limpiarFiltroMes() {
-      const mesActual = fechaLocalISO(new Date()).slice(0, 7);
-      document.getElementById('filter-month').value = mesActual;
-      document.getElementById('metrics-month').value = mesActual;
-      actualizarMetricas();
+      // 'Todos' elimina el filtro mensual y muestra el historial completo.
+      document.getElementById('filter-month').value = '';
       renderizarResumen();
     }
 
@@ -1426,6 +1502,10 @@ body.panel-activo .personal-assistant-float { display:flex; }
       trigger.setAttribute('aria-expanded', String(abrir));
     }
 
+    function estaPagado(transaccion) {
+      return transaccion.pagado === true || (transaccion.pagado == null && transaccion.financiado !== true);
+    }
+
     function renderizarResumen() {
       const tbody = document.getElementById('summary-table-body');
       tbody.innerHTML = '';
@@ -1433,10 +1513,13 @@ body.panel-activo .personal-assistant-float { display:flex; }
       const mesFiltro = document.getElementById('filter-month').value;
 
       const registrosFiltrados = transacciones.filter(t => {
-        if (!mesFiltro) return true;
-        const fechaTransaccion = fechaLocalISO(fechaDeRegistro(t.fecha)).slice(0, 7);
-        return fechaTransaccion === mesFiltro;
+        const coincideMes = !mesFiltro || fechaLocalISO(fechaDeRegistro(t.fecha)).slice(0, 7) === mesFiltro;
+        const esGastoPagado = t.tipo !== 'ingreso' && estaPagado(t);
+        const coincideVista = vistaResumenActual === 'todos' || esGastoPagado;
+        return coincideMes && coincideVista;
       });
+      document.getElementById('tab-todos')?.classList.toggle('active', vistaResumenActual === 'todos');
+      document.getElementById('tab-pagados')?.classList.toggle('active', vistaResumenActual === 'pagados');
 
       const totalIngresos = registrosFiltrados.filter(t => t.tipo === 'ingreso')
         .reduce((suma, t) => suma + Number(t.monto || 0), 0);
@@ -1444,7 +1527,7 @@ body.panel-activo .personal-assistant-float { display:flex; }
         .reduce((suma, t) => suma + Number(t.monto || 0), 0);
       const totalCredito = registrosFiltrados.filter(t => t.financiado === true)
         .reduce((suma, t) => suma + Number(t.monto || 0), 0);
-      const totalPendiente = registrosFiltrados.filter(t => t.financiado === true && !t.pagado)
+      const totalPendiente = registrosFiltrados.filter(t => t.tipo !== 'ingreso' && !estaPagado(t))
         .reduce((suma, t) => suma + Number(t.monto || 0), 0);
       const balancePeriodo = totalIngresos - totalGastos;
       document.getElementById('summary-income').textContent = `$${totalIngresos.toFixed(2)}`;
@@ -1454,7 +1537,7 @@ body.panel-activo .personal-assistant-float { display:flex; }
       document.getElementById('summary-pending').textContent = `$${totalPendiente.toFixed(2)}`;
       document.getElementById('summary-period-caption').textContent = mesFiltro
         ? `Movimientos correspondientes a ${new Date(`${mesFiltro}-02T00:00:00`).toLocaleDateString('es-ES', {month:'long', year:'numeric'})}`
-        : 'Movimientos de todo el historial';
+        : 'Todo el historial de movimientos y deudas pendientes';
 
       if (registrosFiltrados.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 1rem;">Sin registros para este período.</td></tr>`;
@@ -1466,11 +1549,11 @@ body.panel-activo .personal-assistant-float { display:flex; }
           const esCredito = t.financiado === true || t.financiadoInicial === true;
           const badgeClass = esCredito ? 'badge-credit' : (t.tipo === 'ingreso' ? 'badge-ingreso' : 'badge-gasto');
           const tipoTexto = esCredito ? 'Crédito' : (t.tipo === 'ingreso' ? 'Ingreso' : 'Gasto');
-          const rowClass = (t.pagado || t.financiado !== true) ? 'row-paid' : '';
+          const rowClass = `${estaPagado(t) ? 'row-paid' : ''} ${t.noMia ? 'row-not-mine' : ''}`.trim();
 
-          const btnEstado = esCredito ? (t.pagado
-            ? `<button class="btn-action btn-status-paid" onclick="toggleEstadoPago(${indexReal})">✅</button>`
-            : `<button class="btn-action btn-status-pending" onclick="toggleEstadoPago(${indexReal})">⏳</button>`) : '';
+          const btnEstado = t.tipo !== 'ingreso' ? (estaPagado(t)
+            ? `<button class="btn-action btn-status-paid" title="Marcar como pendiente" onclick="toggleEstadoPago(${indexReal})">✅</button>`
+            : `<button class="btn-action btn-status-pending" title="Marcar como pagado" onclick="toggleEstadoPago(${indexReal})">⏳</button>`) : '';
           
           tbody.innerHTML += `
             <tr class="${rowClass}">
@@ -1483,6 +1566,7 @@ body.panel-activo .personal-assistant-float { display:flex; }
               <td style="font-weight: bold;">$${t.monto.toFixed(2)}</td>
               <td style="text-align: center;">
                 ${btnEstado}
+                <button class="btn-action btn-not-mine" title="${t.noMia ? 'Quitar marca de compra ajena' : 'Marcar como compra que no es mía'}" onclick="toggleCompraNoMia(${indexReal})">${t.noMia ? '👤' : '🎨'}</button>
                 <button class="btn-action btn-edit" onclick="abrirModalEditar(${indexReal})">✏️</button>
                 <button class="btn-action btn-delete" onclick="eliminarRegistro(${indexReal})">🗑️</button>
               </td>
@@ -1492,8 +1576,19 @@ body.panel-activo .personal-assistant-float { display:flex; }
       }
     }
 
+    function cambiarVistaResumen(vista) {
+      vistaResumenActual = vista;
+      renderizarResumen();
+    }
+
+    function toggleCompraNoMia(index) {
+      transacciones[index].noMia = !transacciones[index].noMia;
+      localStorage.setItem('transacciones', JSON.stringify(transacciones));
+      renderizarResumen();
+    }
+
     function toggleEstadoPago(index) {
-      transacciones[index].pagado = !transacciones[index].pagado;
+      transacciones[index].pagado = !estaPagado(transacciones[index]);
       localStorage.setItem('transacciones', JSON.stringify(transacciones));
       actualizarMetricas();
       if (!document.getElementById('summary-modal').classList.contains('hidden')) {
@@ -1517,17 +1612,16 @@ body.panel-activo .personal-assistant-float { display:flex; }
       }
 
       const chatBox = document.getElementById('chat-box');
+      if (chatBox) {
       const aiMsg = document.createElement('div');
       aiMsg.className = 'message ai';
       aiMsg.innerHTML = `<b>Luis:</b> ¡Excelente! Marqué como pagada <b>"${transacciones[index].desc}"</b> por $${transacciones[index].monto.toFixed(2)}.`;
       chatBox.appendChild(aiMsg);
       chatBox.scrollTop = chatBox.scrollHeight;
+      }
     }
 
-    let mostrarTodasCuotas = false;
-
     function abrirModalPago() {
-      mostrarTodasCuotas = false;
       renderizarCuotasPago();
       document.getElementById('payment-modal').classList.remove('hidden');
     }
@@ -1536,31 +1630,22 @@ body.panel-activo .personal-assistant-float { display:flex; }
       document.getElementById('payment-modal').classList.add('hidden');
     }
 
-    function mostrarTodasLasCuotas() {
-      mostrarTodasCuotas = true;
-      renderizarCuotasPago();
-    }
-
     function renderizarCuotasPago() {
       const lista = document.getElementById('payment-list');
       const vacio = document.getElementById('payment-empty');
-      const botonMas = document.getElementById('payment-more-btn');
       const etiqueta = document.getElementById('payment-period-label');
       const hoy = new Date(); hoy.setHours(0,0,0,0);
-      const limite = new Date(hoy); limite.setDate(limite.getDate() - 6);
+      const limite = new Date(hoy); limite.setDate(limite.getDate() + 6);
       const pendientes = transacciones.map((t,index)=>({t,index}))
-        .filter(x => x.t.financiado === true && x.t.tipo === 'gasto' && !x.t.pagado)
-        .sort((a,b)=>fechaDeRegistro(a.t.fecha)-fechaDeRegistro(b.t.fecha));
-      const visibles = mostrarTodasCuotas ? pendientes : pendientes.filter(x => {
-        const f = fechaDeRegistro(x.t.fecha); f.setHours(0,0,0,0);
-        return f >= limite && f <= hoy;
-      });
-      etiqueta.textContent = mostrarTodasCuotas ? 'Todas las cuotas pendientes' : 'Cuotas vencidas o correspondientes a los últimos 7 días';
-      botonMas.classList.toggle('hidden', mostrarTodasCuotas || pendientes.length === visibles.length);
+        .filter(x => x.t.financiado === true && x.t.tipo === 'gasto' && !estaPagado(x.t))
+        .map(x => ({...x, fechaCuota: fechaDeRegistro(x.t.fecha)}))
+        .filter(x => { const f = new Date(x.fechaCuota); f.setHours(0,0,0,0); return f <= limite; })
+        .sort((a,b)=>a.fechaCuota-b.fechaCuota);
+      etiqueta.textContent = 'Cuotas vencidas y próximas a vencer (7 días)';
       lista.innerHTML = '';
-      vacio.classList.toggle('hidden', visibles.length > 0);
-      visibles.forEach(({t,index}) => {
-        const fecha = fechaDeRegistro(t.fecha);
+      vacio.classList.toggle('hidden', pendientes.length > 0);
+      pendientes.forEach(({t,index,fechaCuota}) => {
+        const fecha = fechaCuota;
         const item = document.createElement('div'); item.className = 'chat-debt-item';
         const info = document.createElement('div');
         const titulo = document.createElement('div'); const strong = document.createElement('b');
@@ -1633,6 +1718,7 @@ body.panel-activo .personal-assistant-float { display:flex; }
       document.getElementById('edit-desc').value = registro.desc;
       document.getElementById('edit-monto').value = registro.monto;
       document.getElementById('edit-pagado').checked = registro.pagado || false;
+      document.getElementById('edit-no-mia').checked = registro.noMia || false;
       
       document.getElementById('edit-modal').classList.remove('hidden');
     }
@@ -1657,6 +1743,7 @@ body.panel-activo .personal-assistant-float { display:flex; }
       transacciones[index].desc = nuevaDesc;
       transacciones[index].monto = nuevoMonto;
       transacciones[index].pagado = nuevoPagado;
+      transacciones[index].noMia = document.getElementById('edit-no-mia').checked;
 
       localStorage.setItem('transacciones', JSON.stringify(transacciones));
       actualizarMetricas();
@@ -1693,51 +1780,21 @@ body.panel-activo .personal-assistant-float { display:flex; }
 
     function enviarConsulta() {
       const input = document.getElementById('user-input');
-      const chatBox = document.getElementById('chat-box');
       const consulta = input.value.trim();
-
       if (consulta === '') return;
-
-      const userMsg = document.createElement('div');
-      userMsg.className = 'message user';
-      userMsg.textContent = consulta;
-      chatBox.appendChild(userMsg);
-
       input.value = '';
-      chatBox.scrollTop = chatBox.scrollHeight;
-
-      setTimeout(() => {
-        const resultadoIA = procesarComandoIA(consulta);
-
-        if (!resultadoIA.manejadoExternamente) {
-          const aiMsg = document.createElement('div');
-          aiMsg.className = 'message ai';
-
-          if (resultadoIA.exito) {
-            aiMsg.innerHTML = resultadoIA.mensaje;
-          } else if (consulta.toLowerCase().includes('resumen')) {
-            abrirModalResumen();
-            aiMsg.innerHTML = `<b>Luis:</b> Resumen abierto.`;
-          } else {
-            aiMsg.innerHTML = `<b>Luis:</b> Escribe o dicta <b>"pagar cuota"</b>, <b>"gasto"</b>, o <b>"ingreso"</b>.`;
-          }
-
-          chatBox.appendChild(aiMsg);
-          chatBox.scrollTop = chatBox.scrollHeight;
-        }
-      }, 300);
+      const resultadoIA = procesarComandoIA(consulta);
+      if (!resultadoIA.exito && !resultadoIA.manejadoExternamente) {
+        if (consulta.toLowerCase().includes('resumen')) abrirModalResumen();
+        else alert('Escribe: ingreso, gasto, compra a crédito, pagar cuota o resumen.');
+      }
     }
 
     function actualizarMetricas() {
-      const mesFiltro = document.getElementById('filter-month').value || fechaLocalISO(new Date()).slice(0, 7);
-      document.getElementById('filter-month').value = mesFiltro;
-      document.getElementById('metrics-month').value = mesFiltro;
+      // El panel principal conserva siempre un mes seleccionado; "Todos" afecta solo al resumen.
+      const mesFiltro = document.getElementById('metrics-month').value || fechaLocalISO(new Date()).slice(0,7);
       const etiquetaPeriodo = document.getElementById('metrics-period-label');
-      if (etiquetaPeriodo) {
-        etiquetaPeriodo.textContent = mesFiltro
-          ? new Date(`${mesFiltro}-02T00:00:00`).toLocaleDateString('es-ES', {month:'long', year:'numeric'})
-          : 'Todos los movimientos';
-      }
+      if (etiquetaPeriodo) etiquetaPeriodo.textContent = new Date(`${mesFiltro}-02T00:00:00`).toLocaleDateString('es-ES', {month:'long', year:'numeric'});
       
       let ingresos = 0;
       let gastosTotales = 0;
@@ -1759,7 +1816,7 @@ body.panel-activo .personal-assistant-float { display:flex; }
           ingresos += t.monto;
         } else {
           gastosTotales += t.monto;
-          if (t.pagado || t.financiado !== true) {
+          if (estaPagado(t)) {
             gastosPagados += t.monto;
           } else {
             gastosPendientes += t.monto;
@@ -1813,7 +1870,7 @@ body.panel-activo .personal-assistant-float { display:flex; }
         .filter(t => t.financiado === true)
         .reduce((suma, t) => suma + Number(t.monto || 0), 0);
       const cuotasHoy = registrosFiltrados.filter(t =>
-        t.financiado === true && t.tipo === 'gasto' && !t.pagado &&
+        t.tipo === 'gasto' && !t.pagado &&
         fechaLocalISO(fechaDeRegistro(t.fecha)) === fechaLocalISO(new Date())
       ).length;
 
