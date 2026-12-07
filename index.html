@@ -806,13 +806,19 @@ body.panel-activo .personal-assistant-float { display:flex !important; }
 
 /* Ajustes solicitados: propiedad primero, modal compacto y tabla móvil completa */
 .ownership-choice {
-  order:-1; margin:0 0 .55rem !important; padding:.55rem .7rem;
-  border:1px solid rgba(34,197,94,.48); border-radius:11px;
-  background:linear-gradient(110deg,rgba(20,83,45,.28),rgba(15,23,42,.5));
+  order:-1; margin:0 0 .55rem !important; padding:.45rem .7rem;
+  border:1px solid rgba(148,163,184,.24); border-radius:10px;
+  background:rgba(100,116,139,.08);
 }
-.ownership-choice label { color:#86efac !important; font-weight:800; font-size:.78rem !important; }
-.ownership-choice select { width:100%; min-height:36px; padding:.4rem .55rem; border:1px solid rgba(34,197,94,.65); border-radius:8px; background:#052e1a; color:#dcfce7; font-weight:700; font-size:.82rem; }
-.ownership-choice small { color:#86efac; font-size:.65rem; }
+.ownership-choice > label { color:var(--text-muted) !important; font-weight:650; font-size:.72rem !important; }
+.ownership-switch-wrap { display:flex; align-items:center; justify-content:center; gap:.75rem; min-height:32px; color:var(--text-muted); font-size:.78rem; font-weight:650; }
+.ownership-switch { position:relative; display:inline-block; width:42px; height:23px; margin:0; flex:0 0 auto; cursor:pointer; }
+.ownership-switch input { opacity:0; width:0; height:0; }
+.ownership-slider { position:absolute; inset:0; cursor:pointer; background:#64748b; border:1px solid #94a3b8; border-radius:20px; transition:.2s; }
+.ownership-slider:before { content:""; position:absolute; width:17px; height:17px; left:2px; top:2px; background:#f1f5f9; border-radius:50%; transition:.2s; box-shadow:0 1px 3px #0005; }
+.ownership-switch input:checked + .ownership-slider { background:#475569; }
+.ownership-switch input:checked + .ownership-slider:before { transform:translateX(19px); }
+.ownership-switch input:focus-visible + .ownership-slider { outline:2px solid #94a3b8; outline-offset:2px; }
 .ownership-hidden-check { position:absolute; width:1px !important; height:1px !important; opacity:0; pointer-events:none; }
 #register-modal { max-height: min(88dvh,760px); overflow-y:auto; padding:.8rem .95rem; }
 #register-modal h3 { margin-bottom:.45rem; }
@@ -972,13 +978,17 @@ body.panel-activo .personal-assistant-float { display:flex !important; }
     <input type="hidden" id="reg-categoria">
 
     <div id="group-no-mia" class="form-group ownership-choice">
-      <label for="reg-propiedad">¿La compra es propia?</label>
-      <select id="reg-propiedad" onchange="document.getElementById('reg-no-mia').checked=this.value==='ajena'">
-        <option value="propia">🟢 Sí, es propia</option>
-        <option value="ajena">🟢 No, no es mía</option>
-      </select>
+      <label>Tipo de propiedad</label>
+      <div class="ownership-switch-wrap">
+        <span>No propia</span>
+        <label class="ownership-switch" aria-label="Cambiar entre propia y no propia">
+          <input type="checkbox" id="reg-propiedad-switch" checked onchange="document.getElementById('reg-no-mia').checked=!this.checked">
+          <span class="ownership-slider"></span>
+        </label>
+        <span>Propia</span>
+      </div>
       <input type="checkbox" id="reg-no-mia" class="ownership-hidden-check" aria-hidden="true" tabindex="-1">
-      <small>La selección identifica la compra en el resumen.</small>
+
     </div>
 
     <div class="form-group">
@@ -1371,7 +1381,7 @@ body.panel-activo .personal-assistant-float { display:flex !important; }
       document.getElementById('reg-monto-label').textContent = tipo === 'financiado' ? 'Monto total de la compra a crédito ($):' : 'Monto ($):';
       document.getElementById('reg-fecha').value = '';
       document.getElementById('reg-no-mia').checked = false;
-      const propiedad = document.getElementById('reg-propiedad'); if (propiedad) propiedad.value = 'propia';
+      const propiedadSwitch = document.getElementById('reg-propiedad-switch'); if (propiedadSwitch) propiedadSwitch.checked = true;
       document.getElementById('group-no-mia').classList.toggle('hidden', tipo === 'ingreso');
 
       if (tipo === 'ingreso') {
