@@ -681,6 +681,77 @@ body.panel-activo .personal-assistant-float { display:flex; }
   .welcome-copy h1 { font-size:1.65rem; }
 }
 
+
+/* ===== Ajuste compacto: aprovechar la pantalla sin desplazamiento ===== */
+@media (min-width:768px) {
+  .card { height:96dvh; min-height:0; width:min(1440px,99vw); }
+  #welcome-view { min-height:0; height:100%; overflow:hidden; padding:1rem 2rem; }
+  .welcome-section { grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:clamp(1rem,3vw,2.5rem); }
+  .welcome-brand-mark { max-width:440px; padding:1rem 1.2rem; border-radius:18px; }
+  .brand-chart { margin-top:1rem; padding:.75rem; }
+  .brand-chart svg { height:115px; }
+  .brand-side-note { margin-top:.6rem; padding:.55rem .7rem; }
+  .welcome-copy { gap:.7rem; }
+  .welcome-copy h1 { font-size:clamp(1.9rem,3vw,2.8rem); }
+  .welcome-copy p { font-size:.88rem; line-height:1.5; }
+  .welcome-copy .welcome-highlights { margin:.1rem 0; gap:.45rem; }
+  .welcome-copy .welcome-highlights div { padding:.6rem .55rem; }
+  .welcome-cta { min-height:42px; padding:.65rem 1rem; }
+  .metrics-period-bar { padding:.35rem .75rem; min-height:46px; }
+  .metrics-top-bar { padding:.35rem .65rem; gap:.4rem; }
+  .metric-card { min-height:50px; padding:.32rem .4rem; border-radius:8px; }
+  .metric-title { font-size:.62rem; min-height:0; margin-bottom:.12rem; }
+  .metric-value { font-size:1rem; line-height:1.1; }
+  .chat-main-area { padding:.4rem .7rem .55rem; }
+  .chat-header { margin-bottom:.3rem; }
+  .chat-box { padding:.65rem; gap:.35rem; }
+  .message { padding:.45rem .65rem; font-size:.78rem; }
+  .input-group input, .input-group .btn { min-height:36px; }
+  #summary-modal { padding:.45rem .65rem; gap:.35rem; }
+  #summary-modal .modal-header { margin:0; padding-bottom:.3rem; }
+  #summary-modal .modal-header h2 { font-size:.95rem; }
+  #summary-modal .modal-toolbar { flex-direction:row; padding:.35rem .5rem; margin:0; gap:.5rem; }
+  #summary-modal .summary-overview { gap:.35rem; margin:0; }
+  #summary-modal .summary-stat { padding:.38rem .5rem; border-radius:7px; }
+  #summary-modal .summary-stat span { font-size:.59rem; margin-bottom:.12rem; }
+  #summary-modal .summary-stat b { font-size:.86rem; }
+  #summary-modal .summary-period-caption { padding:.05rem 0; font-size:.65rem; }
+  #summary-modal .modal-body { min-height:0; }
+  #summary-modal table { min-width:0; table-layout:fixed; }
+  #summary-modal th, #summary-modal td { padding:.28rem .38rem; font-size:.68rem; line-height:1.15; }
+  #summary-modal th { font-size:.62rem; }
+  #summary-modal th:nth-child(1), #summary-modal td:nth-child(1) { width:28px; }
+  #summary-modal th:nth-child(2), #summary-modal td:nth-child(2) { width:76px; }
+  #summary-modal th:nth-child(3), #summary-modal td:nth-child(3) { width:82px; }
+  #summary-modal th:nth-child(5), #summary-modal td:nth-child(5) { width:105px; white-space:nowrap; }
+  #summary-modal th:nth-child(6), #summary-modal td:nth-child(6) { width:105px; white-space:nowrap; }
+  #summary-modal td:nth-child(4) { overflow-wrap:anywhere; }
+  #summary-modal .btn-action { padding:.16rem .28rem; font-size:.62rem; }
+}
+@media (max-width:767px) {
+  .welcome-section { gap:.65rem; padding:.75rem .7rem 1rem; }
+  .welcome-brand-mark { padding:.75rem; }
+  .brand-chart { margin-top:.55rem; padding:.55rem; }
+  .brand-chart svg { max-height:78px; }
+  .brand-side-note { margin-top:.4rem; padding:.4rem; }
+  .welcome-copy { gap:.55rem; }
+  .welcome-copy h1 { font-size:1.7rem; }
+  .welcome-copy p { font-size:.8rem; line-height:1.4; }
+  .welcome-copy .welcome-highlights div { padding:.45rem .3rem; }
+  .welcome-cta { min-height:42px; padding:.55rem .8rem; }
+  .metrics-period-bar { padding:.4rem .55rem; gap:.35rem; }
+  .metrics-top-bar { gap:.32rem; padding:.38rem .45rem; }
+  .metric-card { min-height:53px; padding:.4rem .35rem; }
+  .metric-title { font-size:.58rem; }
+  .metric-value { font-size:.88rem; }
+  .summary-overview { gap:.3rem; }
+  .summary-stat { padding:.42rem; }
+  .summary-stat span { margin-bottom:.15rem; }
+  .modal-body th, .modal-body td { padding:.34rem .3rem; font-size:.66rem; }
+}
+.badge-type { min-width:0; padding:.13rem .28rem; }
+.badge-credit { font-size:.64rem; }
+
 </style>
 <body>
 
@@ -1394,7 +1465,7 @@ body.panel-activo .personal-assistant-float { display:flex; }
           const fechaFormateada = fechaObj.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: '2-digit' });
           const esCredito = t.financiado === true || t.financiadoInicial === true;
           const badgeClass = esCredito ? 'badge-credit' : (t.tipo === 'ingreso' ? 'badge-ingreso' : 'badge-gasto');
-          const tipoTexto = esCredito ? 'Compra a crédito' : (t.tipo === 'ingreso' ? 'Ingreso' : 'Gasto');
+          const tipoTexto = esCredito ? 'Crédito' : (t.tipo === 'ingreso' ? 'Ingreso' : 'Gasto');
           const rowClass = (t.pagado || t.financiado !== true) ? 'row-paid' : '';
 
           const btnEstado = esCredito ? (t.pagado
@@ -1407,7 +1478,7 @@ body.panel-activo .personal-assistant-float { display:flex; }
                 <input type="checkbox" class="row-checkbox" value="${indexReal}">
               </td>
               <td>${fechaFormateada}</td>
-              <td><span class="${badgeClass} badge-type">${tipoTexto}</span></td>
+              <td><span class="${badgeClass} badge-type" title="${esCredito ? 'Compra a crédito' : tipoTexto}">${tipoTexto}</span></td>
               <td>${escaparHTML(t.desc)}</td>
               <td style="font-weight: bold;">$${t.monto.toFixed(2)}</td>
               <td style="text-align: center;">
