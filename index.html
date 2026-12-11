@@ -1604,7 +1604,10 @@ body.panel-activo .personal-assistant-float { display:flex !important; }
 
       const totalIngresos = registrosFiltrados.filter(t => t.tipo === 'ingreso')
         .reduce((suma, t) => suma + Number(t.monto || 0), 0);
-      const totalGastos = registrosFiltrados.filter(t => t.tipo !== 'ingreso')
+      // No duplicar las cuotas: se muestran en Compras a crédito, no en Gastos.
+      // Los pagos iniciales (financiadoInicial) sí son gastos efectivamente realizados.
+      const totalGastos = registrosFiltrados
+        .filter(t => t.tipo !== 'ingreso' && t.financiado !== true)
         .reduce((suma, t) => suma + Number(t.monto || 0), 0);
       const totalCredito = registrosFiltrados.filter(t => t.financiado === true)
         .reduce((suma, t) => suma + Number(t.monto || 0), 0);
@@ -1896,14 +1899,22 @@ body.panel-activo .personal-assistant-float { display:flex !important; }
         if (t.tipo === 'ingreso') {
           ingresos += t.monto;
         } else {
-          gastosTotales += t.monto;
-          if (estaPagado(t)) {
-            gastosPagados += t.monto;
-          } else {
-            gastosPendientes += t.monto;
+          // Las cuotas de compras a crédito se contabilizan en su indicador propio,
+          // no nuevamente como gasto general. El pago inicial sí permanece como gasto.
+          if (t.financiado !== true) {
+            gastosTotales += Number(t.monto || 0);
+            if (estaPagado(t)) {
+              gastosPagados += Number(t.monto || 0);
+            } else {
+              gastosPendientes += Number(t.monto || 0);
+            }
+          }
+          // Todas las deudas (incluidas las cuotas financiadas) siguen visibles
+          // en las notificaciones de vencimiento y pendientes.
+          if (!estaPagado(t)) {
             deudasPendientesList.push({
               desc: t.desc,
-              monto: t.monto,
+              monto: Number(t.monto || 0),
               fecha: fechaDeRegistro(t.fecha)
             });
           }
